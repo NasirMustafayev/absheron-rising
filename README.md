@@ -75,4 +75,4 @@ Third-party material keeps its own licence. What is known, and what is not:
 ## License
 
 All rights reserved. The code and game are not open source: no copying, reuse or commercial use without written
-permission. Contact: [your email here]. Third-party assets keep their own licences, see Credits.
+permission. Contact: nasir.mustafayev@gmail.com. Third-party assets keep their own licences, see Credits.
