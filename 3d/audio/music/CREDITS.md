@@ -15,3 +15,13 @@ Recorded tracks: nine CC0 (public domain) tracks from OpenGameArt — credit is 
 | Contemplation | Joth | CC0 | <https://opengameart.org/content/contemplation-0> |
 | Into The Stars | KiluaBoy | CC0 | <https://opengameart.org/content/sci-fi-adventure-eastern-quiet-piano-loop> |
 | Mənə Bakı haqqında danış (müasir remiks) | the project owner, made with Suno | user-supplied | (not published elsewhere) |
+
+## Files in this folder that are not in `playlist.json` and have no recorded source
+
+`geden-getdi-daha.mp3` and `xos-gelib-gozumun-isigi.mp3` are in the repository but are not played by the game and
+no author or licence is recorded for them. Their licence is **unverified**; do not assume they are CC0.
+
+## Note on the Suno track
+
+`baku-remix.mp3` was generated with Suno by the project owner. Whether it may be redistributed depends on the Suno
+plan it was made under; this is not verified here.
