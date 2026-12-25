@@ -1260,8 +1260,9 @@ function syncDeco() {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const nm = decoAtTile(x, y); if (!nm) continue;
     const j = hash2(x, y, 31);
-    deco.add(nm, x + 0.5 + (j - 0.5) * 0.25, 0, y + 0.5 + (hash2(x, y, 37) - 0.5) * 0.25,
-             j * TAU, 0.85 + 0.35 * hash2(x, y, 41));
+    /* a tree stands beside a house drawn at BSCALE of its tile: at full size a mulberry was taller than the roof */
+    deco.add(nm, x + 0.5 + (j - 0.5) * 0.5, 0, y + 0.5 + (hash2(x, y, 37) - 0.5) * 0.5,
+             j * TAU, (0.85 + 0.35 * hash2(x, y, 41)) * 0.64);
   }
   deco.end();
   wxVis.season = -1;                      /* new meshes have not been tinted for the season yet */
@@ -1350,14 +1351,19 @@ function drawWeather() {
 }
 /* leaves go yellow and fall bare, palms bleach, and snow lies on what is left */
 const LEAF_TINT = [[0.74, 0.70, 0.62], [0.92, 1.10, 0.82], [1.05, 0.98, 0.72], [1.40, 0.92, 0.50]];   /* winter, spring, summer, autumn */
+const SNOW_COL = new THREE.Color(0.9, 0.92, 0.95);
 function tintSeason() {
   const season = seasonOf(G.month), cov10 = Math.round(wxVis.cover * 10);
   if (season === wxVis.season && cov10 === wxVis.cov10) return;
   wxVis.season = season; wxVis.cov10 = cov10;
-  const [r, g, b] = LEAF_TINT[season], c = wxVis.cover * 0.55;
+  const [r, g, bl] = LEAF_TINT[season], c = wxVis.cover * 0.55;
   for (const k of deco.k.values()) for (const m of k.meshes) {
     const nm = m.userData.part && m.userData.part.mat;
-    if (nm && /^(leaf|frond)/.test(nm)) m.material.color.setRGB(r + (1 - r) * c, g + (1 - g) * c, b + (1 - b) * c);
+    if (!nm || !/^(leaf|frond)/.test(nm)) continue;
+    /* the tint multiplies the leaf's own green. Setting it outright threw the green away and left every
+       tree on the peninsula a white ball */
+    const base = m.material.userData.leaf || (m.material.userData.leaf = m.material.color.clone());
+    m.material.color.setRGB(base.r * r, base.g * g, base.b * bl).lerp(SNOW_COL, c);
   }
 }
 const _sunDir = new THREE.Vector3();
@@ -2236,16 +2242,18 @@ window.rebuildFlow = () => { flowT = -1e9 };
 const MAXLAMP = 1800;
 let lampPole = null, lampLit = null, lampDark = null, lampKey = '', lampTiles = [];
 function initLamps() {
-  const pole = new THREE.CylinderGeometry(0.011, 0.016, 0.44, 6); pole.translate(0, 0.22, 0);
-  const arm = new THREE.BoxGeometry(0.15, 0.011, 0.011); arm.translate(0.075, 0.44, 0);
-  const cap = new THREE.BoxGeometry(0.07, 0.014, 0.05); cap.translate(0.15, 0.452, 0);
+  /* a post no taller than the eaves of a one-storey house */
+  const LH = 0.25;
+  const pole = new THREE.CylinderGeometry(0.007, 0.011, LH, 6); pole.translate(0, LH / 2, 0);
+  const arm = new THREE.BoxGeometry(0.10, 0.008, 0.008); arm.translate(0.05, LH, 0);
+  const cap = new THREE.BoxGeometry(0.05, 0.010, 0.036); cap.translate(0.10, LH + 0.008, 0);
   const geo = mergeGeometries([pole, arm, cap], false);
-  const head = new THREE.SphereGeometry(0.034, 8, 6); head.translate(0.15, 0.43, 0);
+  const head = new THREE.SphereGeometry(0.024, 8, 6); head.translate(0.10, LH - 0.008, 0);
   const mkMesh = (g, mat, shadows) => {
     const m = new THREE.InstancedMesh(g, mat, MAXLAMP); m.count = 0; m.frustumCulled = false; m.castShadow = shadows;
     scene.add(m); return m;
   };
-  lampPole = mkMesh(geo, new THREE.MeshStandardMaterial({ color: 0x2c3330, roughness: 0.55, metalness: 0.6 }), false);
+  lampPole = mkMesh(geo, new THREE.MeshStandardMaterial({ color: 0x5d6864, roughness: 0.6, metalness: 0.3 }), false);
   lampLit = mkMesh(head, new THREE.MeshStandardMaterial({ color: 0x332d1c, emissive: 0xffd58a, emissiveIntensity: 0.1, roughness: 0.4 }), false);
   lampDark = mkMesh(head.clone(), new THREE.MeshStandardMaterial({ color: 0x59605c, roughness: 0.3, metalness: 0.2 }), false);
 }
@@ -2370,9 +2378,9 @@ function drawLive() {
       const dx = lamps[i] - cam.tx, dz = lamps[i + 1] - cam.ty; if (dx * dx + dz * dz > R2) continue;
       if (!lampPowered(lampTiles[(i >> 1) * 3 + 2])) continue;
       const lh = hAt(lamps[i], lamps[i + 1]);
-      pa[n * 3] = lamps[i] - 0.106; pa[n * 3 + 1] = lh + 0.442; pa[n * 3 + 2] = lamps[i + 1] - 0.106;
+      pa[n * 3] = lamps[i] - 0.071; pa[n * 3 + 1] = lh + 0.242; pa[n * 3 + 2] = lamps[i + 1] - 0.071;
       sz[n] = 0.07; co[n * 4] = 1; co[n * 4 + 1] = 0.86; co[n * 4 + 2] = 0.55; co[n * 4 + 3] = 0.5 * a; pa[n * 3 + 1] += 0.0; n++;
-      pa[n * 3] = lamps[i] - 0.106; pa[n * 3 + 1] = lh + 0.04; pa[n * 3 + 2] = lamps[i + 1] - 0.106;
+      pa[n * 3] = lamps[i] - 0.071; pa[n * 3 + 1] = lh + 0.04; pa[n * 3 + 2] = lamps[i + 1] - 0.071;
       sz[n] = 0.62; co[n * 4] = 1; co[n * 4 + 1] = 0.78; co[n * 4 + 2] = 0.4; co[n * 4 + 3] = 0.16 * a; n++;
     }
   }

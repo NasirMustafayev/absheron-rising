@@ -331,7 +331,7 @@ body.dockmin #note{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 #bMenu{display:none}
 #more{display:flex;gap:2px;align-items:center;flex:none}
 #more .lbl,#more .sk{display:none}
-@media (max-width:1240px),(pointer:coarse){
+@media all{                      /* a menu with words on every screen: eighteen bare icons pushed the city's mood off the bar */
   #bMenu{display:grid}
   #more{display:none;position:fixed;top:calc(var(--railH) + 16px + env(safe-area-inset-top,0px));right:8px;z-index:14;
     flex-direction:column;align-items:stretch;gap:2px;padding:6px;min-width:230px;
@@ -343,6 +343,9 @@ body.dockmin #note{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   #more .b .sk{display:inline;margin-left:auto;font:600 10.5px var(--mono);color:var(--ink-3)}
 }
 /* a short screen has width to spare and height to protect: two columns, no scrolling */
+@media (min-width:700px){
+  #more.open{display:grid;grid-template-columns:1fr 1fr;min-width:470px}
+}
 @media (max-height:520px) and (max-width:1240px),(max-height:520px) and (pointer:coarse){
   #more.open{display:grid;grid-template-columns:1fr 1fr;min-width:min(470px,calc(100vw - 16px))}
 }
@@ -441,6 +444,9 @@ body.dockmin #note{bottom:calc(var(--dockH) + 18px + env(safe-area-inset-bottom,
   min-width:190px;padding:7px 10px;border-radius:14px;display:grid;gap:7px;pointer-events:none}
 #chirp .ch{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.35;color:var(--ink-2);animation:chin .5s ease-out}
 #chirp .ch b{display:block;font-size:11px;color:var(--ink);font-weight:650}
+#chirp .go{pointer-events:auto;display:block;border:0;background:transparent;color:var(--accent-2);font:600 11px var(--body);cursor:pointer;padding:3px 0 1px}
+#chirp .go:hover{text-decoration:underline}
+#coach .cf .go{border:0;background:transparent;color:var(--accent-2);cursor:pointer;font-weight:600;padding:3px 0}
 #chirp .bird{color:var(--accent-2);font-size:13px;line-height:1.1;flex:none}
 @keyframes chin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (max-width:1100px),(max-height:520px){#chirp{display:none}}
@@ -711,6 +717,86 @@ button,.t,.cat{touch-action:manipulation}
   #scrim{align-items:flex-end;padding:0}
   .sheet{border-radius:18px 18px 0 0;max-height:90vh;max-height:90dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
+/* ------------------------------ the story ------------------------------
+   A scene plays over the city, not over a grey sheet: the bars close in, the instruments step
+   aside, and one person talks at the bottom of the screen. */
+#scene{position:fixed;inset:0;z-index:26;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;
+  padding:0 max(14px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,rgba(8,14,18,.42) 0,rgba(8,14,18,0) 22%,rgba(8,14,18,0) 46%,rgba(8,14,18,.62) 100%)}
+#scene::before{content:"";position:absolute;left:0;right:0;top:0;height:max(34px,6vh);background:#0b1114;animation:scbar .5s cubic-bezier(.22,.8,.3,1)}
+@keyframes scbar{from{transform:translateY(-100%)}to{transform:none}}
+#scTitle{position:absolute;left:0;right:0;top:0;height:max(34px,6vh);display:grid;place-items:center;z-index:1;
+  color:#f0e3cc;font:700 15px var(--display);letter-spacing:.02em}
+.sccard{position:relative;display:grid;grid-template-columns:auto 1fr;gap:18px;width:min(860px,100%);max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;cursor:default;
+  background:var(--solid);border:1px solid var(--line);border-radius:18px;padding:16px 20px 16px 16px;box-shadow:0 18px 60px rgba(0,0,0,.45);
+  animation:scin .42s cubic-bezier(.22,.8,.3,1)}
+@keyframes scin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#scPic{width:120px;height:140px;border-radius:12px;overflow:hidden;align-self:start}
+#scPic svg{display:block;width:100%;height:100%}
+#scPic.in{animation:scpic .32s cubic-bezier(.22,.8,.3,1)}
+@keyframes scpic{from{opacity:.2;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.sctx{min-width:0;display:flex;flex-direction:column;gap:6px}
+.schd{display:flex;align-items:baseline;gap:8px;min-height:20px}
+.schd:has(#scWho:empty){display:none}
+.schd b{font:700 16px var(--display);letter-spacing:-.01em}
+.schd span{font-size:12px;color:var(--ink-3)}
+#scText{margin:0;font-size:16px;line-height:1.5;color:var(--ink);min-height:4.5em;text-wrap:pretty}
+#scene.asking #scText{min-height:0;font-size:14px;color:var(--ink-2)}
+#scAsk{font-weight:650;font-size:14.5px}
+#scAsk:empty,#scFact:empty{display:none}
+#scFact{font-size:12.5px;line-height:1.5;color:var(--ink-2);background:var(--panel-2);border-radius:10px;padding:9px 12px}
+#scOpts{display:grid;gap:7px}
+.so{display:grid;gap:4px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);cursor:pointer;font:inherit;
+  transition:transform .12s ease-out,border-color .12s,background .12s}
+.so b{font-size:14px;font-weight:650}
+.so i{font-style:normal;font-size:12px;color:var(--ink-2)}
+.so span{display:flex;flex-wrap:wrap;gap:4px 10px}
+.so em,.fxs em{font:600 11.5px var(--mono);font-style:normal;white-space:nowrap}
+.so em.y,.fxs em.y,.pp span.y{color:var(--good)}.so em.n,.fxs em.n,.pp span.n{color:var(--bad)}
+@media (hover:hover){.so:hover:not([disabled]){border-color:var(--accent);background:var(--panel-3)}}
+.so:active:not([disabled]){transform:scale(.985)}
+.so:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.so[disabled]{opacity:.5;cursor:not-allowed}
+.scft{display:flex;justify-content:flex-end;gap:8px;margin-top:auto}
+#scene.asking .scft{display:none}
+.scft .ghost{border:0;background:transparent;color:var(--ink-3);font:600 13px inherit;cursor:pointer;padding:0 12px}
+.scft .btn{min-height:var(--tap);min-width:120px}
+#scLive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.scene #rail,body.scene #tools-l,body.scene #dock,body.scene #camc,body.scene #actions,body.scene #goal,body.scene #coach,body.scene #note,body.scene #chirp,body.scene #insp,body.scene #statpop{opacity:0;pointer-events:none}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pp{display:grid;gap:3px;justify-items:center;text-align:center;font-size:11.5px;color:var(--ink-3)}
+.pp .pic{width:100%;max-width:84px;aspect-ratio:6/7;border-radius:10px;overflow:hidden}
+.pp .pic svg{width:100%;height:100%;display:block}
+.pp b{font-size:12px;color:var(--ink);font-weight:650;line-height:1.2}
+.leans{display:grid;gap:7px}
+.ln{display:grid;grid-template-columns:86px 1fr 26px;gap:10px;align-items:center;font-size:12.5px}
+.ln i{display:block;height:8px;border-radius:4px;background:var(--panel-3);overflow:hidden}
+.ln u{display:block;height:100%;background:var(--accent-2)}
+.ln.v u{background:var(--gold)}.ln.m u{background:var(--accent)}
+.ln b{font:600 12px var(--mono);text-align:right}
+.fxs{display:flex;flex-wrap:wrap;gap:6px 14px}
+.chron{display:grid;gap:9px}
+.chron>div{display:grid;grid-template-columns:70px 1fr;gap:10px;font-size:13px;line-height:1.45}
+.chron time{font:600 11px var(--mono);color:var(--ink-3);padding-top:2px}
+.chron b{display:block;font-weight:650}
+.chron span{color:var(--ink-2)}
+@media (max-width:640px){
+  .sccard{gap:10px 12px;padding:12px;border-radius:16px}
+  #scPic{width:74px;height:86px}
+  #scText{font-size:15px;min-height:6em}
+  .cast{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #scene.asking .sccard{grid-template-columns:1fr}
+  #scene.asking #scPic{display:none}
+}
+@media (max-height:520px){
+  .sccard{padding:10px 14px 10px 10px;gap:14px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px)}
+  #scPic{width:84px;height:98px}
+  #scText{font-size:14.5px;min-height:3em}
+  #scOpts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .so{padding:8px 11px}.so b{font-size:13px}
+  #scene{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){#scene::before,.sccard,#scPic.in{animation:none}}
 </style>
 
 <div id="boot" role="dialog" aria-label="Yüklənir">
@@ -739,8 +825,8 @@ button,.t,.cat{touch-action:manipulation}
   <div class="stats" id="stats" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="statpop" aria-label="Şəhər göstəriciləri — ətraflı" title="Ətraflı göstəricilər"></div>
   <div class="btns" role="group" aria-label="Zaman">
     <button class="b" id="sp0" title="Dayandır  ·  Space"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
-    <button class="b" id="sp1" title="Yavaş  ·  gün 30 saniyə"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></button>
-    <button class="b" id="sp2" title="Normal  ·  gün 12 saniyə"><svg viewBox="0 0 24 24"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button>
+    <button class="b" id="sp1" title="Yavaş  ·  gün 12 saniyə"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></button>
+    <button class="b" id="sp2" title="Normal  ·  gün 6 saniyə"><svg viewBox="0 0 24 24"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button>
     <button class="b" id="sp3" title="Sürətli  ·  ay 48 saniyə, il 10 dəqiqə"><svg viewBox="0 0 24 24"><path d="M2 5l7 7-7 7zM10 5l7 7-7 7zM18 5l4 7-4 7z"/></svg></button>
     <button class="b" id="sp4" title="Çox sürətli  ·  ay 13 saniyə, il 3 dəqiqə"><svg viewBox="0 0 24 24"><path d="M3 5l6 7-6 7zM10 5l6 7-6 7zM17 5l5 7-5 7z" stroke-width="1.6"/></svg></button>
     <button class="b" id="sp5" title="Ən sürətli  ·  il 55 saniyə"><svg viewBox="0 0 24 24"><path d="M2 5l5 7-5 7zM8 5l5 7-5 7zM14 5l5 7-5 7zM20 5l3 7-3 7z" stroke-width="1.4"/></svg></button>
@@ -752,6 +838,7 @@ button,.t,.cat{touch-action:manipulation}
     <button class="b" id="bBudget" title="Maliyyə  ·  F1"><b class="glyph">₼</b><span class="lbl">Maliyyə</span><span class="sk">F1</span></button>
     <button class="b" id="bStats" title="Statistika  ·  F2"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Statistika</span><span class="sk">F2</span></button>
     <button class="b" id="bGoals" title="Məqsədlər  ·  O"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg><span class="lbl">Məqsədlər</span><span class="sk">O</span></button>
+    <button class="b" id="bChron" title="Salnamə  ·  T"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11M9 8h6"/></svg><span class="lbl">Salnamə</span><span class="sk">T</span></button>
     <button class="b" id="bAch" title="Nailiyyətlər"><svg viewBox="0 0 24 24"><path d="M5 4h14v4a7 7 0 01-14 0zM9 20h6M12 15v5M5 6H3v2a3 3 0 003 3M19 6h2v2a3 3 0 01-3 3"/></svg><span class="lbl">Nailiyyətlər</span><span class="sk"></span></button>
     <button class="b" id="bMon" title="Abidələr  ·  F3"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9.6l-4 4.1.9 5.8L12 16.8 7.1 19.5 8 13.7l-4-4.1 5.6-1z"/></svg><span class="lbl">Abidələr</span><span class="sk">F3</span></button>
     <button class="b" id="bOld" title="İçərişəhər  ·  F5"><svg viewBox="0 0 24 24"><path d="M4 20V10a8 8 0 0116 0v10M9 20v-6a3 3 0 016 0v6M2 20h20"/></svg><span class="lbl">İçərişəhər</span><span class="sk">F5</span></button>
@@ -855,6 +942,21 @@ button,.t,.cat{touch-action:manipulation}
   <div class="ph"></div>
   <p><b>Telefonu çevirin</b>Oyun eninə baxış üçün nəzərdə tutulub — yarımadaya en lazımdır.</p>
   <button id="rotOk">Yenə də dikinə oyna</button>
+</div>
+<div id="scene" class="hide" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+  <div id="scTitle"></div>
+  <div class="sccard">
+    <div id="scPic"></div>
+    <div class="sctx">
+      <div class="schd"><b id="scWho"></b><span id="scRole"></span></div>
+      <p id="scText" aria-hidden="true"></p>
+      <div id="scLive" aria-live="polite"></div>
+      <div id="scFact"></div>
+      <div id="scAsk"></div>
+      <div id="scOpts"></div>
+      <div class="scft"><button class="ghost" id="scSkip">Qərara keç</button><button class="btn primary" id="scNext">Davam</button></div>
+    </div>
+  </div>
 </div>
 <div id="scrim"><div class="sheet" id="sheet"></div></div>
 <script>window.__r3dReady=new Promise(r=>{window.__r3dResolve=r});</script>
@@ -1051,7 +1153,7 @@ const DEFS = {
          depot:"taxi", cap:8, jobs:8, popReq:400,
          note:"Taksilər və faytonlar burada dayanır. Hər park 8 taksi dayanacağına xidmət edir."},
   zibil:{cat:"services", az:"Zibilxana", en:"Landfill", cost:420, up:16, w:2,h:1,
-         spr:"zibil", waste:260, poll:16, jobs:6, popReq:400,
+         spr:"zibil", waste:420, poll:16, jobs:6, popReq:400, selfPow:true,
          note:"Zibili yığır. İylidir — şəhərdən aralı saxla."},
   yandir:{cat:"services", az:"Yandırma Zavodu", en:"Incinerator", cost:980, up:40, w:2,h:2,
          spr:"yandir", waste:820, poll:11, jobs:20, popReq:3500,
@@ -1341,12 +1443,12 @@ function newGame(){
     month:0, year:1900, speed:2, tax:9, taxC:9, taxI:9,
     fund:{edu:1,health:1,safety:1,fire:1}, loans:[],
     pop:0, jobs:0, appeal:0, joy:62, dom:0.30,
-    points:0, rank:0, traffic:0, disasters:[], achv:{}, goal:0, gdone:{}, pol:{}, scn:pendingScn||"", scnEnd:"", storm:null, braced:false,
+    points:0, rank:0, traffic:0, disasters:[], achv:{}, goal:0, gdone:{}, pol:{}, scn:pendingScn||"", scnBy:pendingScn&&scnById(pendingScn)?scnById(pendingScn).by:0, scnEnd:"", storm:null, braced:false,
     powerCap:0, powerUse:0, waterCap:0, waterUse:0, pwLinked:0, wtLinked:0,
     dR:0.45, dC:0.05, dI:0.10,
     income:0, expense:0, interest:0, oilPrice:1.0,
     signs:[], built:{}, seen:{}, tick:0, tourists:0, unemp:0, crime:0, poll:0, bankrupt:0, bodies:0, dead:0, burned:0, bodyPen:0,
-    hist:[], wx:newWeather(), note:"Yanvar 1900 — Abşeron boşdur. Torpaq yol çək, ev sal, işıq və su gətir."};
+    hist:[], story:newStory(), fx:[], adv:0, wx:newWeather(), note:"Yanvar 1900 — Abşeron boşdur. Torpaq yol çək, ev sal, işıq və su gətir."};
 }
 const tile=(x,y)=>(x<0||y<0||x>=GW||y>=GH)?null:G.tiles[y*GW+x];
 const isWater=t=>t===W_DEEP||t===W_SHAL||t===T_OILSEA;
@@ -1617,9 +1719,19 @@ function wellYield(b){
   const d=DEFS[b.key]; let r=aquiferAt(b.x,b.y)*2;
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) r+=aquiferAt(b.x+dx,b.y+dy);
   r/=6;
-  let n=0; for(const o of G.blds) if(o&&DEFS[o.key].aquifer&&Math.abs(o.x-b.x)<=6&&Math.abs(o.y-b.y)<=6) n++;
-  b.yieldF=clamp(r*1.4,0,1.3)/(1+0.22*Math.max(0,n-1));
+  b.yieldF=clamp(r*1.4,0,1.3)/(1+WELL_CROWD*Math.max(0,wellsNear(b.x,b.y)-1))*(1+fx("well"));
   return d.water*b.yieldF*(1+0.25*((G.wx&&G.wx.recharge)||0));
+}
+const WELL_CROWD=0.16, WELL_R=5;
+function wellsNear(x,y){ let n=0; for(const o of G.blds) if(o&&DEFS[o.key].aquifer&&Math.abs(o.x-x)<=WELL_R&&Math.abs(o.y-y)<=WELL_R) n++; return n }
+/* what a new well here would really add to the city: its own water less what it takes from the wells round it.
+   The cursor shows this number, so nobody digs a tenth well into a dry corner without knowing it. */
+function wellGain(x,y){
+  const probe={key:"well",x,y,w:1,h:1}; let g=0, before=0, after=0;
+  const near=G.blds.filter(o=>o&&DEFS[o.key].aquifer&&Math.abs(o.x-x)<=WELL_R&&Math.abs(o.y-y)<=WELL_R);
+  for(const o of near) before+=wellYield(o)*upgMul(o);
+  G.blds.push(probe); g=wellYield(probe); for(const o of near) after+=wellYield(o)*upgMul(o); G.blds.pop();
+  return Math.max(0,g-(before-after));
 }
 function allocGrids(){
   pwDist=new Int16Array(NC); wtDist=new Int16Array(NC); roadDist=new Int16Array(NC);
@@ -1774,9 +1886,15 @@ function computeNetworks(){
   const gseeds=[];
   for(const b of G.blds){
     if(!b||!DEFS[b.key].waste) continue;
-    for(let yy=b.y-1;yy<=b.y+b.h;yy++)for(let xx=b.x-1;xx<=b.x+b.w;xx++){
-      if(xx<0||yy<0||xx>=GW||yy>=GH) continue;
-      if(isRoad(xx,yy)) gseeds.push(yy*GW+xx);
+    /* the same three tiles every other building may stand from its street: a tip one gap back from the kerb
+       used to collect from nobody, and said so nowhere */
+    for(let r=1;r<=3;r++){
+      let hit=false;
+      for(let yy=b.y-r;yy<b.y+b.h+r;yy++)for(let xx=b.x-r;xx<b.x+b.w+r;xx++){
+        if(xx<0||yy<0||xx>=GW||yy>=GH) continue;
+        if(isRoad(xx,yy)){ gseeds.push(yy*GW+xx); hit=true }
+      }
+      if(hit) break;
     }
   }
   const round=new Int16Array(NC);
@@ -1848,11 +1966,11 @@ const WS_RES=[0,0,6,15], WS_COM=[0,0,8,19], WS_IND=[0,0,14,32];
    on a grid that was never wired to it or has no headroom left */
 const zl=b=>Math.max(1,b.lvl);
 const pwNeed=(d,b)=>d.zone?(d.zone==="r"?PW_RES:d.zone==="c"?PW_COM:PW_IND)[zl(b)]
-                    :(d.road||d.prom||d.stop||d.rank||d.conduct||d.pipe||d.power||d.fixed||d.layout||d.offshore||d.area||d.selfPow?0:(d.desal?8:d.svc?5:4));
+                    :(d.road||d.prom||d.stop||d.rank||d.conduct||d.pipe||d.power||d.fixed||d.layout||d.offshore||d.area||d.selfPow?0:(d.desal?8:d.aquifer?1:d.svc?5:4));
 const wtNeed=(d,b)=>d.zone?(d.zone==="r"?WT_RES:d.zone==="c"?WT_COM:WT_IND)[zl(b)]
                     :(d.road||d.prom||d.stop||d.rank||d.conduct||d.pipe||d.water||d.fixed||d.layout||d.offshore||d.area||d.dry?0:3);
 const wsNeed=(d,b)=>d.zone?(d.zone==="r"?WS_RES:d.zone==="c"?WS_COM:WS_IND)[zl(b)]
-                    :(d.road||d.prom||d.stop||d.rank||d.conduct||d.pipe||d.rail||d.waste||d.offshore||d.fixed||d.layout||d.area||d.dry?0:3);
+                    :(d.road||d.prom||d.stop||d.rank||d.conduct||d.pipe||d.rail||d.waste||d.water||d.power||d.offshore||d.fixed||d.layout||d.area||d.dry?0:3);
 
 function splat(g,cx,cy,r,a){
   r=Math.max(1,Math.round(r)); const r2=r*r;
@@ -2208,9 +2326,13 @@ function note(s){
   noteTimer=setTimeout(()=>noteEl.classList.remove("on"),Math.max(4200,String(s).length*62));
 }
 
-/* allocate a finite supply along a network, nearest source first */
+/* Allocate a finite supply along a network. What keeps everyone else going comes first — wells and pumps,
+   then schools, clinics, police and fire — and only then the plots, nearest the source first. It used to be
+   distance alone: a short grid switched off the pumps at its edge, the dry blocks emptied, the taxes fell and
+   the city could not afford the plant that would have saved it. */
+const vital=d=>d.water||d.waste?0:d.svc||d.prep||d.burn?1:2;
 function allocate(list, cap){
-  list.sort((a,b)=>a.d-b.d);
+  list.sort((a,b)=>(a.p-b.p)||(a.d-b.d));
   let used=0, linked=0;
   for(const e of list){
     if(used+e.need<=cap){ used+=e.need; e.ok=true; linked++ }
@@ -2235,6 +2357,9 @@ function allocate(list, cap){
    number and the difference compounds into the balance.
    ====================================================================== */
 const perDay=(monthly,frac)=>1-Math.pow(1-monthly,frac);
+/* What the mayor's decisions left behind (see the story): timed effects, added up by kind.
+   joy, crime — points; tax, oil, tour, thirst — a share; dem — housing demand; cash — ₼ a month */
+const fx=k=>{ let s=0; if(G.fx) for(const e of G.fx) if(e.k===k) s+=e.v; return s };
 
 /* What a plant really delivers. A thermal plant gives its nameplate; a wind turbine follows the weather
    (a lull gives little, a gale feathers the blades); a solar farm follows the season and the cloud. The
@@ -2273,8 +2398,8 @@ const FUEL_OIL=0.20, FUEL_GAS=0.11;                /* ₼ a month for each MW ac
 
 function allocUtilities(){
   const TS=tradeSupply();
-  let pwCap=TS.pw, wtCap=TS.wt, wsCap=TS.ws, cleanCap=0;
-  const pwList=[], wtList=[], wsList=[];
+  let pwCap=TS.pw, wtCap=TS.wt+fx("water"), wsCap=TS.ws, cleanCap=0;
+  const pwList=[], wtList=[], wsList=[]; let wsLost=0;         /* rubbish made where no cart comes */
   for(const b of G.blds){
     if(!b) continue; const d=DEFS[b.key];
     if(d.power){ const o=powerOut(b,d); pwCap+=o; if(d.src) cleanCap+=o }
@@ -2282,29 +2407,31 @@ function allocUtilities(){
     if(d.waste) wsCap+=d.waste*(d.power||!pwNeed(d,b)||b.pw?1:0.25)*upgMul(b);
     const i=Math.floor(b.y+b.h/2)*GW+Math.floor(b.x+b.w/2);
     /* a cold winter heats, a hot summer pumps: the season moves what a building asks for */
-    const pn=pwNeed(d,b)*(1+((G.wx&&G.wx.heat)||0)), wn=wtNeed(d,b)*(1+((G.wx&&G.wx.thirst)||0)), gn=wsNeed(d,b);
+    const pn=pwNeed(d,b)*(1+((G.wx&&G.wx.heat)||0)), wn=wtNeed(d,b)*(1+((G.wx&&G.wx.thirst)||0)+fx("thirst")), gn=wsNeed(d,b);
     if(gn>0){
       const gd=wsDist[i];
-      if(gd<0){ b.ws=false; b.wsWhy="zibil maşını bura çatmır" }
-      else wsList.push({b,need:gn,d:gd});
+      if(gd<0){ b.ws=false; b.wsWhy="zibil maşını bura çatmır"; wsLost+=gn }
+      else wsList.push({b,need:gn,d:gd,p:2});
     } else { b.ws=true; b.wsWhy="" }
     if(pn>0){
       const dd=pwDist[i];
       if(dd<0){ b.pw=false; b.pwWhy="stansiyaya xətt çəkilməyib" }
-      else pwList.push({b,need:pn,d:dd});
+      else pwList.push({b,need:pn,d:dd,p:vital(d)});
     } else { b.pw=true; b.pwWhy="" }
     if(wn>0){
       const dd=wtDist[i];
       if(dd<0){ b.wt=false; b.wtWhy="üç xana məsafədə kəmər yoxdur" }
-      else wtList.push({b,need:wn,d:dd});
+      else wtList.push({b,need:wn,d:dd,p:vital(d)});
     } else { b.wt=true; b.wtWhy="" }
   }
   const pa=allocate(pwList,pwCap), wa=allocate(wtList,wtCap);
   const ga=allocate(wsList,wsCap*(polOn("recycle")?1.4:1));
   for(const e of wsList){ e.b.ws=e.ok; e.b.wsWhy=e.ok?"":"zibilxana doludur" }
-  G.wasteCap=wsCap*(polOn("recycle")?1.4:1); G.wasteUse=wsList.reduce((s,e)=>s+e.need,0);
+  G.wasteCap=wsCap*(polOn("recycle")?1.4:1); G.wasteUse=wsList.reduce((s,e)=>s+e.need,0)+wsLost;
   G.wsLinked=ga.linked;
-  G.wsR=G.wasteUse<=0?1:clamp(G.wasteCap/G.wasteUse,0,1);
+  /* the share really collected: a city with no tip, or a tip off the street, is not a clean city. Before the tip
+     is open to it a village burns its own. */
+  G.wsR=G.wasteUse<=0||(G.pop<DEFS.zibil.popReq&&!wsCap)?1:clamp(ga.used/G.wasteUse,0,1);
   for(const e of pwList){ e.b.pw=e.ok; e.b.pwWhy=e.ok?"":"şəbəkə həddən artıq yüklüdür" }
   for(const e of wtList){ e.b.wt=e.ok; e.b.wtWhy=e.ok?"":"su mənbələri çatdırmır" }
   G.powerCap=pwCap; G.powerUse=pwList.reduce((s,e)=>s+e.need,0);
@@ -2401,6 +2528,8 @@ function stepDay(frac){
     } else if(d.zone==="c"){ const j=COM_JOB[b.lvl]*ci.cap*(b.pw?1:0.3); comJobs+=j; jobs+=j; comW+=j*ci.tax; b.jobs=Math.round(j) }
     else { const j=IND_JOB[b.lvl]*ci.cap*(b.pw?1:0.3)*(polOn("clean")?0.92:1); indJobs+=j; jobs+=j; indW+=j*ci.tax; b.jobs=Math.round(j) }
   }
+  /* a town hall for five hundred is a clerk; for fifty thousand it is an army of them */
+  { const adm=ADMIN_R*Math.pow(Math.max(0,pop),1.5); upkeep+=adm; upk.admin=adm }
   G.pop=Math.round(pop); G.jobs=Math.round(jobs); G.appeal=Math.round(appeal);
   G.upkeep=upkeep; G.upk=upk; G.rigs=rigs; G.comJobs=comJobs; G.indJobs=indJobs;
   G.oilProd=oilProd; G.tankCap=tankCap; G.refCap=refCap; G.cleanPlants=cleanN;
@@ -2413,15 +2542,15 @@ function stepDay(frac){
   const workers=pop*0.46, effJobs=jobs+pop*0.10;
   G.unemp=workers<=0?0:clamp((workers-effJobs)/workers,0,1);
   G.poll=cov.poll;
-  G.crime=clamp(0.5-cov.safe*0.55+G.unemp*0.4+G.lowShare*0.10-G.highShare*0.04-(polOn("lights")?0.12:0)-0.10*(G.jailEff||0),0,1);
+  G.crime=clamp(0.5-cov.safe*0.55+G.unemp*0.4+G.lowShare*0.10-G.highShare*0.04-(polOn("lights")?0.12:0)-0.10*(G.jailEff||0)+fx("crime"),0,1);
   G.cov=cov;
-  let joyT=54+cov.edu*8+cov.health*11+cov.safe*7+cov.fire*4+cov.joy*11+cov.sport*3.5+cov.rel*3
+  let joyT=57+cov.edu*8+cov.health*11+cov.safe*7+cov.fire*4+cov.joy*11+cov.sport*3.5+cov.rel*3
     +(polOn("lights")?1.5:0)+(polOn("freetr")?2:0)+Math.min(14,G.appeal/6)-G.unemp*30-cov.poll*20-G.crime*10
     -clamp((G.traffic||0)-0.7,0,1.6)*11
-    -(1-(G.wsR==null?1:G.wsR))*16
+    -(1-(G.wsR==null?1:G.wsR))*12*clamp(pop/1500,0.3,1)       /* a heap in a village is a nuisance, in a town a plague */
     -Math.max(0,G.tax-9)*2.3+Math.max(0,9-G.tax)*1.1
     -(1-(G.pwR==null?1:G.pwR))*26-(1-(G.wtR==null?1:G.wtR))*22
-    -(G.petPen||0)-(G.bodyPen||0)*7-(G.blizzard?3:0)-(polOn("toll")?1:0);
+    -(G.petPen||0)-(G.bodyPen||0)*7-(G.blizzard?3:0)-(polOn("toll")?1:0)+fx("joy");
   if(pop<1) joyT=62;
   G.joy=clamp(G.joy+(clamp(joyT,0,100)-G.joy)*joyEase,0,100);
 
@@ -2436,7 +2565,7 @@ function stepDay(frac){
      the city reacted to the swing at once. People do not move house that
      fast; the lag is both truer and what stops the ringing. */
   const tR=clamp((effJobs-workers)/Math.max(60,workers*0.9)
-       +Math.max(0,(400-pop)/900)+(G.joy-52)/150-(tf-1)*0.35,-0.85,1);
+       +Math.max(0,(400-pop)/900)+(G.joy-52)/150-(tf-1)*0.35+fx("dem"),-0.85,1);
   const tC=clamp((comWant-comJobs)/Math.max(14,comWant)-(tfC-1)*0.30,-0.85,1);
   const tI=clamp((indWant-indJobs)/Math.max(14,indWant)-(tfI-1)*0.30,-0.85,1);
   /* and why, in words, for the demand bars' tooltip */
@@ -2450,6 +2579,7 @@ function stepDay(frac){
   G.comWant=comWant; G.indWant=indWant;
   const dEase=perDay(0.80,frac);
   G.dR+=(tR-G.dR)*dEase; G.dC+=(tC-G.dC)*dEase; G.dI+=(tI-G.dI)*dEase;
+  { const a=netNow()*frac; G.cash+=a; G.adv=(G.adv||0)+a }
   dirtyMini=true;
 }
 
@@ -2497,6 +2627,22 @@ function stepFires(days){
     }
   }
 }
+/* ---- money, by the day ----
+   The books are settled monthly, but the till rings daily: each day the city takes its share of what the month
+   looks like bringing (today's taxes and upkeep, last month's oil, trade and tourists), and stepMonth pays the
+   difference. A month therefore ends on exactly the same figure as it would have in one lump — only the
+   player no longer stares at a purse that moves twelve times a year. */
+const ADMIN_R=0.0062;                               /* ₼ a month x people^1.5 */
+const TAX_R=0.95, TAX_C=2.20, TAX_I=1.75;          /* what a resident, a shop job and a works job pay a month at the base rate */
+function taxParts(){
+  const m=modeNow().inc*(1+fx("tax"));
+  return [(G.popW==null?G.pop:G.popW)*TAX_R*G.tax/9*m,(G.comW==null?G.comJobs||0:G.comW)*TAX_C*taxOf("c")/9*m,
+          (G.indW==null?G.indJobs||0:G.indW)*TAX_I*taxOf("i")/9*m];
+}
+function netNow(){
+  const t=taxParts();
+  return (G.income||0)-(G.taxTake||0)+t[0]+t[1]+t[2]-((G.expense||0)-(G.upBilled||0)+(G.upkeep||0));
+}
 /* One month: settle the books, run the fire risk, turn the calendar. */
 function stepMonth(){
   compact();
@@ -2507,11 +2653,10 @@ function stepMonth(){
   computeHappiness();
   stepJail();
 
-  const tf=G.tax/9, tfC=taxOf("c")/9, tfI=taxOf("i")/9;
   oilMarket();
-  G.tourists=Math.round(G.appeal*(7+G.pop/260)*(polOn("tour")?1.35:1)*(1+0.15*(G.eco||0))*[0.82,1.0,1.15,0.95][seasonOf(G.month)]*((G.wx&&(G.wx.kind==="rain"||G.wx.kind==="storm"))?0.9:1));
+  G.tourists=Math.round(G.appeal*(7+G.pop/260)*(1+fx("tour"))*(polOn("tour")?1.35:1)*(1+0.15*(G.eco||0))*[0.82,1.0,1.15,0.95][seasonOf(G.month)]*((G.wx&&(G.wx.kind==="rain"||G.wx.kind==="storm"))?0.9:1));
   /* what each class pays: the weighted sums, so a street of villas is worth more than a street of huts */
-  G.taxParts=[(G.popW==null?G.pop:G.popW)*0.62*tf,(G.comW==null?G.comJobs||0:G.comW)*1.70*tfC,(G.indW==null?G.indJobs||0:G.indW)*1.25*tfI];
+  G.taxParts=taxParts();
   G.taxTake=G.taxParts[0]+G.taxParts[1]+G.taxParts[2];
   const sale=sellOil();
   G.oilTake=sale.raw; G.refTake=sale.ref;
@@ -2520,16 +2665,17 @@ function stepMonth(){
   const ranks=G.blds.reduce((n,b)=>n+(b&&DEFS[b.key].rank&&b.served?1:0),0);
   G.taxiTake=ranks*(14+Math.min(60,(G.tourists||0)*0.012));
   const inc=modeNow().inc;
-  G.taxTake*=inc; G.oilTake*=inc; G.refTake*=inc; G.tourTake*=inc; G.taxiTake*=inc; G.taxParts=G.taxParts.map(v=>v*inc);
+  const oilM=inc*(1+fx("oil")); G.oilTake*=oilM; G.refTake*=oilM; G.tourTake*=inc; G.taxiTake*=inc;
   const tb=tradeBill(); G.tradeCost=tb.cost; G.tradeTake=tb.take;
   G.fareTake=fareTake(); G.tollTake=tollTake();
-  G.income=G.taxTake+G.oilTake+G.refTake+G.tourTake+G.taxiTake+G.tradeTake+G.fareTake+G.tollTake;
+  const deal=fx("cash"); G.dealTake=Math.max(0,deal); G.dealCost=Math.max(0,-deal);      /* what the story's bargains bring and cost */
+  G.income=G.taxTake+G.oilTake+G.refTake+G.tourTake+G.taxiTake+G.tradeTake+G.fareTake+G.tollTake+G.dealTake;
   const ln=payLoans();
   G.interest=ln.interest; G.principal=ln.principal;
   G.fuelCost=fuelBill();
   G.polPrice=polCost();
-  G.expense=(G.upkeep||0)+ln.interest+G.polPrice+G.fuelCost+G.tradeCost;
-  G.cash+=G.income-G.expense-ln.principal;
+  G.expense=(G.upkeep||0)+ln.interest+G.polPrice+G.fuelCost+G.tradeCost+G.dealCost; G.upBilled=G.upkeep||0;
+  G.cash+=G.income-G.expense-ln.principal-(G.adv||0); G.adv=0;
   G.yi=(G.yi||0)+G.income; G.ye=(G.ye||0)+G.expense;
   /* the wells run down while they pump */
   for(const b of G.blds){
@@ -2578,6 +2724,7 @@ function stepMonth(){
   stepPetitions();
   checkHistory();
   if(G.tick%2===0) chirp();
+  storyMonth();
   checkScenario();
   dirtyMini=true;
 }
@@ -2687,6 +2834,12 @@ let VW=0, VH=0, T=0, ready=false;
 let hover={x:-1,y:-1}, sel=null, tool="dirt", overlay="none";
 const ZMIN=0.28, ZMAX=1.9;
 let ugView=false;                 /* looking below the surface */
+let ugAuto=false;                 /* ... because a buried tool asked for it, not because the player did */
+function viewFor(t){
+  const d=DEFS[t]; if(!d) return;
+  if(d.under||d.showUg){ if(!ugView){ setView(true); ugAuto=true } }
+  else if(ugView&&t!=="bulldoze"&&(ugAuto||!d.tool)){ setView(false); ugAuto=false }
+}
 let dirtyOver=true, dirtyWire=true, brushRot=0, labelsOn=true, rect=null;
 
 function darkMode(){
@@ -2721,17 +2874,18 @@ let sea=SEA;
    actually has, leap years included, so the date on screen is a real date.
    `f` scales the traffic, which is decoration and wants to look right at
    every setting rather than crawl. */
-/* Milliseconds per DAY. Normal is a day in 12 s: a calm sun, and growth does not wait for the calendar
+/* Milliseconds per DAY. Normal is a day in 6 s (it was 12, and a month of six minutes left a player with
+   nothing to do between two tax days): a calm sun, and growth does not wait for the calendar
    (a plot in demand fills in a day or two, see GROW below). The fast settings used to crawl — a year took
    five minutes at the fastest — so a player waiting for a decade of oil money watched the date barely move.
    Now the third setting is a month in under a minute (a year in ten), the fourth a month in 13 s and the
    fifth a year in under a minute. `lab` is the speed against normal, as the button shows it. */
 const SPEED=[{p:0,     f:0  , az:"dayandı",       lab:"❚❚"},
-             {p:30000, f:0.6, az:"yavaş",         lab:"½×"},     /* a day in 30 s   */
-             {p:12000, f:1.0, az:"normal",        lab:"1×"},     /* a day in 12 s   */
-             {p:1600,  f:1.6, az:"sürətli",       lab:"8×"},     /* a month in 48 s */
-             {p:450,   f:2.2, az:"çox sürətli",   lab:"25×"},    /* a month in 13 s */
-             {p:150,   f:2.6, az:"ən sürətli",    lab:"80×"}];   /* a year in 55 s  */
+             {p:12000, f:0.7, az:"yavaş",         lab:"½×"},     /* a day in 12 s   */
+             {p:6000,  f:1.0, az:"normal",        lab:"1×"},     /* a day in 6 s, a month in 3 min */
+             {p:1600,  f:1.6, az:"sürətli",       lab:"4×"},     /* a month in 48 s */
+             {p:450,   f:2.2, az:"çox sürətli",   lab:"13×"},    /* a month in 13 s */
+             {p:150,   f:2.6, az:"ən sürətli",    lab:"40×"}];   /* a year in 55 s  */
 const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
 const leapYear=y=>(y%4===0&&y%100!==0)||y%400===0;
 const monthDays=(y,m)=>(m===1&&leapYear(y))?29:MDAYS[m];
@@ -2948,7 +3102,7 @@ function buildTiles(){
 let alertSig="";
 function updateTiles(){
   if(!tilesBuilt) buildTiles();
-  const net=G.income-G.expense;
+  const net=netNow();
   $("date").textContent=dayOfMonth()+" "+AY[G.month]+" "+G.year+" · "+wxText();
   $("date").title=SEASON[seasonOf(G.month)].az+" · "+(WX_AZ[(G.wx||newWeather()).kind])+" · "+clockText();
   $("v_cash").textContent=money(G.cash);
@@ -2969,7 +3123,7 @@ function updateTiles(){
   const wt=G.waterUse?clamp(G.waterCap/G.waterUse,0,1):1;
   $("m_pw").style.width=(pw*100)+"%"; $("m_pw").classList.toggle("short",pw<0.999);
   $("m_wt").style.width=(wt*100)+"%"; $("m_wt").classList.toggle("short",wt<0.999);
-  const ws=G.wasteUse?clamp(G.wasteCap/G.wasteUse,0,1):1;
+  const ws=G.wsR==null?1:G.wsR;
   $("m_ws").style.width=(ws*100)+"%"; $("m_ws").classList.toggle("short",ws<0.999);
   const sv=(G.svcWorst||0)>1.08?clamp(1/G.svcWorst,0,1):1, bd=1-(G.bodyPen||0);
   $("s_hp").classList.toggle("hide",G.hap==null);
@@ -3048,8 +3202,7 @@ function renderDock(force){
     const k=el.dataset.k;
     thumb(el.querySelector("canvas"),DEFS[k].spr||"t_plain0",52,30);
     el.onclick=()=>{ tool=k; sel=null; if(window.sfx) sfx("select");
-      if(DEFS[k].under||DEFS[k].showUg) setView(true);
-      else if(!DEFS[k].tool&&ugView) setView(false);
+      viewFor(k);
       renderInspect(); renderDock(true); showDetail(k);
       if(compactMQ.matches){ closeBuild(); if(DEFS[k].note) note(DEFS[k].az+" — "+DEFS[k].note) } };
     el.onmouseenter=()=>showDetail(k);
@@ -3360,7 +3513,7 @@ function sheetBudget(tab){
   if(finTab==="sum"){
     const up=G.upk||{}, tp=G.taxParts||[G.taxTake||0,0,0];
     const ex=[["Yollar və bulvar",up.road],["Enerji və neft",up.energy],["Su və zibil",up.water],["Xidmətlər və yaşıllıq",up.serv],
-              ["Nəqliyyat və dayanacaq",up.transit],["Məhəllələr",up.zone],["Digər",up.other]].filter(r=>r[1]>=0.5);
+              ["Nəqliyyat və dayanacaq",up.transit],["Məhəllələr",up.zone],["Digər",up.other],["Şəhər idarəsi",up.admin],["Bağladığın sazişlər",G.dealCost]].filter(r=>r[1]>=0.5);
     body=`<p class="lede">Son ayın hesabı. Hər ay gəlir daxil olur, xərc çıxılır; kreditin əsas hissəsi ayrıca düşür.</p>
     <h3>Gəlir</h3><div class="ledger">
       ${L("Yaşayış vergisi","₼"+fmt(tp[0]))}${L("Ticarət vergisi","₼"+fmt(tp[1]))}${L("Sənaye vergisi","₼"+fmt(tp[2]))}
@@ -3371,6 +3524,7 @@ function sheetBudget(tab){
       ${(G.tradeTake||0)>=0.5?L("Elektrik ixracı","₼"+fmt(G.tradeTake)):""}
       ${(G.fareTake||0)>=0.5?L("Bilet gəliri","₼"+fmt(G.fareTake)):""}
       ${(G.tollTake||0)>=0.5?L("Yol haqqı","₼"+fmt(G.tollTake)):""}
+      ${(G.dealTake||0)>=0.5?L("Bağladığın sazişlər","₼"+fmt(G.dealTake)):""}
       <div class="l tot"><span style="color:var(--ink);font-weight:600"><b style="font-family:var(--body);font-weight:600">Cəmi gəlir</b></span><b>₼${fmt(G.income||0)}</b></div></div>
     <h3>Xərc</h3><div class="ledger">
       ${ex.map(r=>L(r[0],"−₼"+fmt(r[1]))).join("")}
@@ -3545,7 +3699,7 @@ function sheetStats(){
     <div class="s"><div class="k">Şəbəkədə</div><div class="v">${fmt(G.pwLinked)}</div>
       <div class="d">enerji alan tikili</div></div>
     <div class="s"><div class="k">Zibil</div><div class="v">${
-      G.wasteUse?Math.round(clamp((G.wasteCap||0)/G.wasteUse,0,1)*100)+"%":"—"}</div>
+      G.wasteUse?Math.round((G.wsR==null?1:G.wsR)*100)+"%":"—"}</div>
       <div class="d">${G.wasteUse?fmt(Math.round(G.wasteUse))+" vahid yığılır":"hələ lazım deyil"}</div></div>
     <div class="s"><div class="k">İctimai nəqliyyat</div><div class="v">${
       fmt(G.blds.filter(b=>b&&(DEFS[b.key].station||DEFS[b.key].stop)&&b.served).length)}</div>
@@ -3973,7 +4127,8 @@ function chirp(force){
   const c=pool[Math.floor(Math.random()*pool.length)];
   chirpRecent.push(c.id); if(chirpRecent.length>5) chirpRecent.shift();
   chirpLast=G.tick;
-  const m={who:CHIRP_NAMES[Math.floor(Math.random()*CHIRP_NAMES.length)],t:c.t[Math.floor(Math.random()*c.t.length)],id:c.id,at:performance.now()};
+  const at=chirpSpot(c.id);
+  const m={at2:at&&[at.x,at.y],who:CHIRP_NAMES[Math.floor(Math.random()*CHIRP_NAMES.length)],t:c.t[Math.floor(Math.random()*c.t.length)],id:c.id,at:performance.now()};
   G.chirps.push(m); if(G.chirps.length>4) G.chirps.shift();
   renderChirp(); return m;
 }
@@ -3981,7 +4136,16 @@ function renderChirp(){
   const el=document.getElementById("chirp"); if(!el) return;
   const list=(G.chirps||[]).slice(-3);
   el.classList.toggle("hide",!list.length);
-  el.innerHTML=list.map(m=>`<div class="ch"><span class="bird" aria-hidden="true">◥</span><div><b>${m.who}</b><span>${m.t}</span></div></div>`).join("");
+  el.innerHTML=list.map(m=>`<div class="ch"><span class="bird" aria-hidden="true">◥</span><div><b>${m.who}</b><span>${m.t}</span>${m.at2?`<button class="go" data-at="${m.at2}">Göstər ›</button>`:""}</div></div>`).join("");
+  el.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{
+    const [x,y]=b.dataset.at.split(",").map(Number); cam.tz=Math.max(cam.tz,1.15); centerOn(x+0.5,y+0.5); clampCam(); dirtyOver=true; if(tool==="inspect"){ sel={x,y}; renderInspect() } });
+}
+/* where the complaint is: a plot that really has the trouble the message is about */
+const CHIRP_AT={pw:b=>b.pw===false,wt:b=>b.wt===false,ws:b=>b.ws===false,traf:b=>jamAt(b.x,b.y)>1,
+  crime:b=>gSafe[b.y*GW+b.x]<0.15,poll:b=>gPoll[b.y*GW+b.x]>0.35,sick:b=>gHealth[b.y*GW+b.x]<0.15,riot:b=>b.hap!=null&&b.hap<0.42};
+function chirpSpot(id){
+  const f=CHIRP_AT[id]; if(!f) return null;
+  const c=G.blds.filter(b=>b&&DEFS[b.key].zone&&b.lvl>0&&f(b)); return c.length?c[Math.floor(Math.random()*c.length)]:null;
 }
 
 /* ============================== müraciətlər ==============================
@@ -4084,8 +4248,8 @@ function sheetPetitions(){
    never revisited. `have` must be cheap and must not mutate.
    ===================================================================== */
 const SCENARIOS=[
- {id:"oil", az:"Neft Bumu", by:1913,
-  t:"1913-ə qədər neft şəhəri qur: 1200 sakin, 4 buruq, ayda +₼300 qazanc.",
+ {id:"oil", az:"Neft Bumu", by:1907, was:1913,
+  t:"1907-yə qədər neft şəhəri qur: 1200 sakin, 4 buruq, ayda +₼300 qazanc.",
   obj:[{az:"Sakinlər", have:()=>G.pop, need:1200},
        {az:"Neft qurğuları", have:()=>G.rigs||0, need:4},
        {az:"Aylıq qazanc (₼)", have:()=>Math.round((G.income||0)-(G.expense||0)), need:300}]},
@@ -4094,20 +4258,22 @@ const SCENARIOS=[
   obj:[{az:"Sakinlər", have:()=>G.pop, need:1500},
        {az:"Əhval", have:()=>Math.round(G.joy), need:56},
        {az:"İşsizlik (%)", have:()=>Math.round((G.unemp||0)*100), need:10, le:true}]},
- {id:"gate", az:"Xəzərin Qapısı", by:1935,
-  t:"1935-ə qədər İçərişəhəri ucalt: 4500 sakin, qala şəhəri, ayda 800 turist.",
+ {id:"gate", az:"Xəzərin Qapısı", by:1912, was:1935,
+  t:"1912-yə qədər İçərişəhəri ucalt: 4500 sakin, qala şəhəri, ayda 800 turist.",
   obj:[{az:"Sakinlər", have:()=>G.pop, need:4500},
        {az:"İçərişəhər tikildi", have:()=>G.built.icheri?1:0, need:1},
        {az:"Turist", have:()=>G.tourists||0, need:800}]}];
 const scnById=id=>SCENARIOS.find(S=>S.id===id)||null;
 const scnNow=()=>scnById(G.scn);
+/* the deadline this game was started with: a save from before the deadlines were tightened keeps its own */
+const scnBy=S=>G.scnBy||S.was||S.by;
 const objOk=o=>o.le?o.have()<=o.need:o.have()>=o.need;
 /* yearsLeft counts whole years to the deadline, 0 in the deadline year */
 function scnLine(){
   const S=scnNow(); if(!S) return "";
   if(G.scnEnd) return "Ssenari: "+S.az+(G.scnEnd==="won"?" — qazandın":" — itirdin");
   const done=S.obj.filter(objOk).length;
-  return "Ssenari: "+S.az+" · "+Math.max(0,S.by-G.year)+" il qalıb · "+done+"/"+S.obj.length;
+  return "Ssenari: "+S.az+" · "+Math.max(0,scnBy(S)-G.year)+" il qalıb · "+done+"/"+S.obj.length;
 }
 function checkScenario(){
   const S=scnNow();
@@ -4115,7 +4281,7 @@ function checkScenario(){
   let why="";
   if(S.obj.every(objOk)) G.scnEnd="won";
   else if(G.bankrupt>=6){ G.scnEnd="lost"; why="Xəzinə altı ay boş qaldı." }
-  else if(G.year>=S.by){ G.scnEnd="lost"; why=yearOrd(S.by)+" il gəldi, məqsədlər isə çatmadı." }
+  else if(G.year>=scnBy(S)){ G.scnEnd="lost"; why=yearOrd(scnBy(S))+" il gəldi, məqsədlər isə çatmadı." }
   if(!G.scnEnd) return;
   setSpeed(0);
   const won=G.scnEnd==="won";
@@ -4131,11 +4297,11 @@ function sheetScenario(){
   if(!S){
     openSheet(`<h2>Ssenari</h2>
       <p class="lede">Bu şəhər sərbəst oyundadır — müddət və məqsəd yoxdur. Ssenari seçmək üçün menyu → Yenidən başla.</p>
-      <div class="rows">${SCENARIOS.map(v=>`<div class="row"><span>${v.az}</span><b>${v.by}-ə qədər</b></div>`).join("")}</div>
+      <div class="rows">${SCENARIOS.map(v=>`<div class="row"><span>${v.az}</span><b>${v.by}-${/[27]$/.test(v.by)?"yə":"ə"} qədər</b></div>`).join("")}</div>
       <div class="btnrow"><button class="btn primary" data-close>Şəhərə qayıt</button></div>`);
     return;
   }
-  const st=G.scnEnd==="won"?"qazandın":G.scnEnd==="lost"?"itirdin":Math.max(0,S.by-G.year)+" il qalıb";
+  const st=G.scnEnd==="won"?"qazandın":G.scnEnd==="lost"?"itirdin":Math.max(0,scnBy(S)-G.year)+" il qalıb";
   openSheet(`<h2>${S.az}</h2>
     <p class="lede">${S.t}<br>Vəziyyət: <b class="t2">${st}</b></p>
     <div class="rows">${S.obj.map(o=>{
@@ -4885,7 +5051,7 @@ function sheetHelp(){
     <li><b>Zona çək.</b> Zonalar → Yaşayış, yolun kənarında 6 plot. Boş plotlar hələ ev deyil — onlara xidmət lazımdır.</li>
     <li><b>Elektrik.</b> Enerji və Neft → Dizel Generator, sonra Elektrik Dirəyi ilə evlərə xətt.</li>
     <li><b>Su.</b> Quyu yeraltı sahənin (mavi) üstündə qazılır; Su Kəməri ilə evlərə çatdır.</li>
-    <li><b>Zamanı işə sal.</b> Space dayandırır, sürət düyməsi ½×-dən 80×-ə qədər dəyişir.</li>
+    <li><b>Zamanı işə sal.</b> Space dayandırır, sürət düyməsi ½×-dən 40×-ə qədər dəyişir.</li>
     <li><b>İş yeri.</b> Ticarət və sənaye zonası çək; sənayeni evlərdən aralı saxla.</li>
     <li><b>Maliyyəyə bax.</b> F1: gəlir, xərc, vergi, neft və kreditlər.</li></ol>
     <p>Sol-yuxarıdakı <b class="t2">Təlim</b> və sonra <b class="t2">Məqsəd</b> paneli eyni ardıcıllığı addım-addım göstərir; <kbd>O</kbd> bütün fəsilləri açır.</p>`)}
@@ -4937,6 +5103,7 @@ function sheetHelp(){
     <kbd>N</kbd><span>Yer adları</span>
     <kbd>Tab</kbd><span>Paneli gizlət</span>
     <kbd>O</kbd><span>Məqsədlər</span>
+    <kbd>T</kbd><span>Salnamə: qərarların, izləri və şəhərin adamları</span>
     <kbd>F1 – F10</kbd><span>Maliyyə · statistika · abidələr · tarix · İçərişəhər · siyasətlər · müraciətlər · ssenari · hazırlıq · şəhər turu</span>
   </div>`)}
   <div class="btnrow"><button class="btn primary" data-close>Tikməyə başla</button>
@@ -4970,17 +5137,516 @@ function sheetRestart(fromGate){
   $("doReset").onclick=startNewGame;
 }
 /* a new city on bare land, then the flight down out of the clouds, then the lessons */
+/* the first scene, and then the first lesson */
+function beginStory(){
+  setSpeed(2);
+  if(storyOn()&&!G.story.seen.gelis) openScene(sceneById("gelis"),startTutorial); else startTutorial();
+}
 function startNewGame(){
   try{ localStorage.removeItem(SAVE) }catch(e){}
   if(window.__gateCleanup) window.__gateCleanup();
   G=newGame(); allocGrids(); boot();
-  computeNetworks(); buildGrids(); allocUtilities(); stepDay(1/30); stepMonth();
+  wake();
   mmBase=null; buildTerrain(); syncBuildings();
   dirtyOver=dirtyWire=dirtyMini=true;
   undoStack.length=0; sel=null; tool="inspect"; curCat="zones";
   setSpeed(0); renderDock(true); updateTiles(); renderGoal(); closeSheet(); hideBoot();
-  playIntro(false,()=>{ setSpeed(2); startTutorial() });
+  playIntro(false,beginStory);
 }
+
+/* ============================== hekayə ==============================
+   The story. The player is the head of a city that does not exist yet; five people come with the
+   job and stay to the end: a well-digger, a teacher, an engineer, an oil man and a reporter. Every
+   chapter has an opening scene and at least one decision, and a decision is never only a line in a
+   book: it moves money, leaves a timed effect behind (G.fx, read by the simulation through fx()),
+   shifts what the city is becoming (people / wealth / memory) and what the five think of the mayor,
+   and some come back later as scenes of their own. All five are invented; the real history is told
+   only in the short "Tarixdə" lines, which are true and dated.
+
+   A scene is data: {id, when(S), who's talking in lines[[who, text]], opts[]}. An option is
+   {az, sub, cost, cash, fx:[[kind, value, months]], lean:{x,v,m}, rel:{...}, flag, later:[id, months],
+   say, log}. The chips under an option are written from those same fields, so what the player is
+   told and what happens cannot disagree. cost / cash / fx cash marked with S() grow with the city.
+   ===================================================================== */
+const CAST={
+ rustem:{az:"Hacı Rüstəm",      r:"quyuqazan"},
+ zehra:{az:"Zəhra xanım",       r:"müəllimə"},
+ kamran:{az:"Mühəndis Kamran",  r:"şəhər mühəndisi"},
+ balabey:{az:"Balabəy Ağazadə", r:"neft sahibkarı"},
+ nergiz:{az:"Nərgiz",           r:"«Xəzər» qəzetinin müxbiri"},
+ narr:{az:"", r:""},
+ man:{az:"Sakin", r:""}, woman:{az:"Sakin", r:""}, sailor:{az:"Balıqçı", r:""}, clerk:{az:"Katib", r:"şəhər idarəsi"},
+};
+const LEAN_AZ={x:"Xalq", v:"Var-dövlət", m:"Yaddaş"};
+/* flat portraits, drawn rather than fetched: head and shoulders on a coloured ground */
+function portrait(id){
+  const face=(skin,rx,extra)=>`<path d="M50 86h20v20c0 7-20 7-20 0z" fill="${skin}"/><path d="M50 92c6 6 14 6 20 0v5c-6 6-14 6-20 0z" fill="#0002"/>
+    <ellipse cx="60" cy="65" rx="${rx||22}" ry="27" fill="${skin}"/>${extra||""}`;
+  const eyes=(c,y)=>`<g fill="${c||"#2a1c14"}"><ellipse cx="51" cy="${y||64}" rx="2.3" ry="2.9"/><ellipse cx="69" cy="${y||64}" rx="2.3" ry="2.9"/></g>
+    <path d="M60 66q-4 8-1 9h3" fill="none" stroke="#0004" stroke-width="1.6" stroke-linecap="round"/>`;
+  const brow=(c,w,a)=>`<path d="M45 ${57+(a||0)}q6-4 11 ${-(a||0)}M64 ${57}q6-4 11 ${a||0}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const coat=c=>`<path d="M10 140c2-28 22-38 50-38s48 10 50 38z" fill="${c}"/>`;
+  const smile=`<path d="M53 81q7 5 14 0" fill="none" stroke="#8a3f35" stroke-width="2.2" stroke-linecap="round"/>`;
+  const P={
+   rustem:["#c9a56a",coat("#5b4630")+`<path d="M46 104l14 20 14-20 6 4-20 32-20-32z" fill="#e9e0cc"/>`+face("#c98f66",22)
+     +`<path d="M37 66c0 32 11 46 23 46s23-14 23-46c-3 11-9 11-14 9-6-3-12-3-18 0-5 2-11 2-14-9z" fill="#efeae0"/><path d="M52 82q8 4 16 0" stroke="#b9876a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+     +eyes("#3a2618",62)+brow("#efeae0",4,1)+`<path d="M32 52c-4-28 10-40 28-40s32 12 28 40c-17-7-39-7-56 0z" fill="#3b2f28"/><g fill="#55463b"><circle cx="42" cy="38" r="4"/><circle cx="54" cy="28" r="4.4"/><circle cx="68" cy="31" r="4"/><circle cx="78" cy="41" r="4"/><circle cx="60" cy="40" r="4"/><circle cx="46" cy="22" r="3"/><circle cx="74" cy="21" r="3"/></g>`],
+   zehra:["#7fb3b0",`<path d="M28 78c-6-44 10-62 32-62s38 18 32 62c2 20 14 30 16 62H12c2-32 14-42 16-62z" fill="#0f6b72"/><g fill="#e2b95b"><circle cx="34" cy="98" r="2"/><circle cx="26" cy="116" r="2"/><circle cx="42" cy="118" r="2"/><circle cx="86" cy="98" r="2"/><circle cx="94" cy="116" r="2"/><circle cx="78" cy="118" r="2"/><circle cx="40" cy="30" r="1.8"/><circle cx="80" cy="30" r="1.8"/><circle cx="60" cy="22" r="1.8"/></g>`
+     +face("#e0ac84",20)+`<path d="M40 62c0-20 9-26 20-26s20 6 20 26c-4-12-10-17-20-18-10 1-16 6-20 18z" fill="#3a241a"/>`+eyes("#2a1c14")+brow("#3a241a",2.2)+smile
+     +`<path d="M44 96c10 14 22 14 32 0l8 12c-14 18-34 18-48 0z" fill="#0c5a60"/>`],
+   kamran:["#8aa3bd",coat("#2e3a49")+`<path d="M46 103l14 16 14-16 5 3-19 34-19-34z" fill="#f2f0ea"/><path d="M57 112h6l3 22-6 6-6-6z" fill="#9b3327"/>`+face("#d9a27a",21)
+     +`<path d="M38 60c-3-26 8-34 24-34 18 0 24 12 20 34-3-10-6-16-10-19-10 4-22 3-28 1-3 4-5 9-6 18z" fill="#231a16"/>`+eyes()+brow("#231a16",2.6)
+     +`<g fill="none" stroke="#c9b26a" stroke-width="1.8"><circle cx="51" cy="64" r="7.4"/><circle cx="69" cy="64" r="7.4"/><path d="M58.4 63h3.2"/></g><path d="M49 78q11-6 22 0-5 4-11 1-6 3-11-1z" fill="#231a16"/>`],
+   balabey:["#b98a5e",coat("#231d22")+`<path d="M18 120c6-14 18-18 30-19l12 22 12-22c12 1 24 5 30 19l-6 20H24z" fill="#4c3a2c"/><path d="M50 103l10 14 10-14 4 2-14 26-14-26z" fill="#f4efe4"/><path d="M52 112l8 5 8-5v10l-8-5-8 5z" fill="#7a1f2b"/>`+face("#d39a72",25)
+     +eyes("#241812",65)+brow("#1d1512",4,2)+`<path d="M38 78q10-6 22 0 12-6 22 0-4 9-13 7-6-1-9-4-3 3-9 4-9 2-13-7z" fill="#1d1512"/><path d="M28 47h64v5H28z" fill="#17131a"/><path d="M37 47c-1-26 4-31 23-31s24 5 23 31z" fill="#221c26"/><path d="M37 41h46v6H37z" fill="#7a1f2b"/><path d="M66 128q10 8 22 2" stroke="#e0b64c" stroke-width="2" fill="none"/>`],
+   nergiz:["#d9a08c",coat("#7a3347")+`<path d="M44 103q16 16 32 0l5 5q-21 22-42 0z" fill="#f4ead9"/>`+`<path d="M34 74c-6-36 6-52 26-52s32 16 26 52c0 8-4 14-8 14H42c-4 0-8-6-8-14z" fill="#2b1a17"/>`+face("#e6b38d",20)
+     +`<path d="M40 60c2-18 10-22 22-22s18 6 18 22c-6-4-12-9-15-14-6 7-15 12-25 14z" fill="#2b1a17"/>`+eyes("#2a1c14")+brow("#2b1a17",2.2)+smile
+     +`<path d="M26 40c8-16 22-22 40-21 14 1 24 7 27 14-20-5-46-3-67 7z" fill="#24404a"/><path d="M80 52l22-22" stroke="#e8c25a" stroke-width="3.4" stroke-linecap="round"/><path d="M79 53l5-1-4-4z" fill="#2a1c14"/>`],
+   man:["#a9b29a",coat("#4d5a4a")+face("#cf9a72",21)+`<path d="M38 58c0-24 10-30 22-30s22 6 22 30c-6-8-38-8-44 0z" fill="#2f2a26"/>`+eyes()+brow("#2f2a26",3)+`<path d="M50 79q10-5 20 0" stroke="#2f2a26" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+   woman:["#c7a7b4",`<path d="M30 78c-6-42 10-58 30-58s36 16 30 58c2 18 12 30 14 62H16c2-32 12-44 14-62z" fill="#a34a5b"/>`+face("#dba680",20)+`<path d="M40 60c2-18 9-22 20-22s18 4 20 22c-6-9-12-13-20-13s-14 4-20 13z" fill="#3a241a"/>`+eyes()+brow("#3a241a",2.2)+smile],
+   sailor:["#86a9bd",coat("#31506a")+`<path d="M40 106h40M36 116h48M32 126h56" stroke="#e9eef0" stroke-width="4"/>`+face("#c98d62",22)+eyes()+brow("#4a3a2c",3)+`<path d="M44 78c6 14 26 14 32 0-2 20-8 24-16 24s-14-4-16-24z" fill="#5a4636"/><path d="M36 50c2-22 14-26 24-26s22 4 24 26c-14-5-34-5-48 0z" fill="#22384a"/>`],
+   clerk:["#b5ab95",coat("#3f4a4a")+`<path d="M48 103l12 14 12-14 4 2-16 30-16-30z" fill="#f2f0ea"/>`+face("#dcaa84",20)+`<path d="M40 56c0-20 8-26 20-26s20 6 20 26c-4-8-8-12-12-13-8 3-20 4-28 13z" fill="#6b5240"/>`+eyes()+brow("#6b5240",2.2)+smile],
+   narr:["#e2b48c",`<circle cx="84" cy="40" r="15" fill="#f6dba8"/><path d="M0 112q30-10 60-3t60-4v35H0z" fill="#3f7f88"/><path d="M36 122V62l-4-4 3-10 4-14 5-4v-6h20v6l5 4 4 14 3 10-4 4v60z" fill="#4a3a30"/><path d="M36 74h38M36 84h38M36 94h38M36 104h38" stroke="#5f4c3f" stroke-width="2"/><path d="M0 128q30-8 60-2t60-2v16H0z" fill="#2f6771"/>`],
+  };
+  const p=P[id]||P.man;
+  return `<svg viewBox="0 0 120 140" aria-hidden="true"><rect width="120" height="140" fill="${p[0]}"/>${p[1]}</svg>`;
+}
+
+function newStory(){ return {seen:{}, d:{}, lean:{x:0,v:0,m:0}, rel:{rustem:0,zehra:0,kamran:0,balabey:0,nergiz:0}, flag:{}, q:[], log:[], ev:{last:0,seen:{}}, end:""} }
+/* events and bargains are sized to the city that meets them */
+const S$=()=>Math.max(1,G.pop/600), S50=v=>Math.max(50,Math.round(v*S$()/50)*50);
+const relOf=k=>(G.story&&G.story.rel[k])||0, did=(id,i)=>!!G.story&&G.story.d[id]===i;
+
+const STORY=[
+ /* ---- 0. arrival ---- */
+ {id:"gelis", at:0, title:"Gəliş", when:()=>true, lines:[
+   ["narr","Yanvar 1900. Abşeron: çılpaq torpaq, duzlu külək, bir də torpağın altında yatan neft. Şəhər hələ yalnız kağızdadır. O kağızda sənin adın var."],
+   ["rustem","Xoş gördük, rəis. Hacı Rüstəməm, quyuqazan. Qırx ildir bu torpağa qulaq asıram. Altında iki səs var: biri su, biri neft. İkisini qarışdıran peşman olur."],
+   ["kamran","Mühəndis Kamran. Xəritələr hazırdır, küçələr yox. Siz göstərin, mən çəkim."],
+   ["zehra","Zəhra, müəlliməyəm. Hələ dərs deməyə uşaq yoxdur. Amma gələcəklər. Hər şəhər bir sözə inanıb köçənlərdən başlayır."],
+   ["nergiz","Nərgiz, «Xəzər» qəzeti. Sabahkı nömrədə bir cümləlik yerim var. Rəis, bu şəhərə nə söz verirsiniz?"]],
+  ask:"Şəhərə verdiyin söz. Onu sənə hələ xatırladacaqlar.",
+  opts:[
+   {az:"«Hər evə su və işıq gələcək.»", fx:[["joy",3,24]], lean:{x:2}, rel:{zehra:1}, say:["zehra","Bu sözü uşaqlara da öyrədəcəyəm. Yadda saxlayırlar, bilin."], log:"Hər evə su və işıq vəd etdin."},
+   {az:"«Bura neftin paytaxtı olacaq.»", cash:1500, lean:{v:2}, rel:{balabey:1}, say:["nergiz","Bu cümləni sahibkarlar kəsib divara vuracaq. Bəlkə avans da göndərərlər."], log:"Neft paytaxtı vəd etdin."},
+   {az:"«Elə şəhər quracağıq ki, nəvələr tanısın.»", fx:[["tour",0.15,0]], lean:{m:2}, rel:{rustem:1}, say:["rustem","Bax bu, kişi sözüdür. Daş da adam kimidir: yaddaşı var."], log:"Yaddaşı olan şəhər vəd etdin."}]},
+ /* ---- the sweet well ---- */
+ {id:"quyu", at:0, title:"Şirin damar", when:()=>G.pop>=40&&countKey("well")>0, cam:"well", lines:[
+   ["rustem","Rəis, bura gəl! Dad bu sudan. Şirindir! Belə damarı ömrümdə iki dəfə görmüşəm."],
+   ["balabey","Balabəy Ağazadə. Tanış olaq. O şirin damarın yanından bir qara damar da keçir. Torpağı mənə icarəyə verin, pulunu elə bu gün sayım."],
+   ["rustem","Neft suya qarışsa, o quyudan bir də heç kim içməz."]],
+  ask:"Quyunun ətrafındakı torpaq kimin olsun?",
+  opts:[
+   {az:"Torpaq satılmır. Su xalqındır.", fx:[["joy",3,18],["well",0.10,0]], lean:{x:1,m:1}, rel:{rustem:2,balabey:-1}, say:["rustem","Çoxları mənə qulaq asıb, sonra pulu saymağa gedib. Sən getmədin. Damarların hamısını göstərəcəyəm."], log:"Şirin damarı qorudun."},
+   {az:"Yüz addım aralıda qaza bilərsiniz.", cash:1200, lean:{v:1}, rel:{balabey:1}, say:["balabey","Yüz addım. Yaxşı. Mənim addımlarım qısadır, amma razıyam."], log:"Balabəyə quyudan aralı torpaq verdin."},
+   {az:"Razıyam. Şəhərə pul lazımdır.", cash:3200, lean:{v:2}, rel:{rustem:-2,balabey:2}, later:["qarasu",7], say:["rustem","Götür, rəis. Pulu götür. Suyu da onunla yuyarsan."], log:"Şirin damarın torpağını Balabəyə verdin."}]},
+ /* ---- 1. the school bell ---- */
+ {id:"zeng", at:1, title:"Dərs zəngi", when:()=>true, lines:[
+   ["zehra","Rəis, bu gün saydım: məktəb yaşında otuz bir uşaq var. On dördü qızdır."],
+   ["man","Ağsaqqallar adından gəlmişəm. Oğlanlar oxusun, sözümüz yoxdur. Qızların isə evdə işi çoxdur."],
+   ["zehra","Mənim də anam belə deyirdi. Bir gecə atam mənə lampanı uzatdı, dedi: «Oxu, yağı bitənə qədər.» O lampa hələ yanır."]],
+  ask:"Məktəbin qapısı kimə açılsın?",
+  opts:[
+   {az:"Hamıya. Elə bu gündən.", fx:[["joy",-2,6],["dem",0.06,0]], lean:{x:2}, rel:{zehra:2}, say:["zehra","Bir ay danışacaqlar. Sonra öz qızlarını da gətirəcəklər."], log:"Məktəbi qızlara da açdın."},
+   {az:"Qızlar üçün ayrıca məktəb tikək.", cost:1200, fx:[["joy",3,60],["dem",0.04,0]], lean:{x:1,m:1}, rel:{zehra:2}, say:["man","Ayrıca olsa… qızımın adını yazın. Zeynəb. Altı yaşı var."], log:"Qızlar üçün ayrıca məktəb tikdin."},
+   {az:"Hələlik oğlanlar. Sonra baxarıq.", fx:[["joy",2,8]], lean:{m:1}, rel:{zehra:-2}, say:["zehra","«Sonra» çox uzun sözdür, rəis."], log:"Qızların məktəbini sonraya saxladın."}],
+  fact:"Tarixdə: Bakıda müsəlman qızları üçün ilk dünyəvi məktəb 1901-ci ildə Hacı Zeynalabdin Tağıyevin vəsaiti ilə açılıb."},
+ /* ---- consequence: oil in the water ---- */
+ {id:"qarasu", queued:true, title:"Qara su", when:()=>true, cam:"well", lines:[
+   ["rustem","Demişdim. Bax: suyun üstündə göy qurşağı üzür. Gözəldir, hə? İçmək olmaz."],
+   ["zehra","Səhər sinfin yarısı gəlməyib. Qarınları ağrıyır."],
+   ["nergiz","Birinci səhifə boşdur, rəis. Ora nə yazım: kimin günahıdır?"]],
+  ask:"Quyulara neft qarışıb.",
+  opts:[
+   {az:"Mənim. Quyuları təmizləyirik.", cost:1300, fx:[["joy",3,18]], lean:{x:2}, rel:{rustem:2,nergiz:2}, say:["nergiz","Otuz ildir qəzet oxuyuram, belə cümlə görməmişəm. Olduğu kimi çap edirəm."], log:"Neftli suya görə məsuliyyəti üzərinə götürdün."},
+   {az:"Balabəyin. Cərimə yazın.", cash:900, fx:[["thirst",0.12,12]], lean:{x:1}, rel:{balabey:-3,nergiz:1}, say:["balabey","Müqavilədə sizin imzanız var, rəis. Bunu ikimiz də yadda saxlayaq."], log:"Neftli suya görə Balabəyi cərimələdin."},
+   {az:"Heç nə yazmayın. Adamlar qorxar.", fx:[["thirst",0.18,20],["joy",-3,14]], lean:{v:1}, rel:{nergiz:-2,rustem:-1,zehra:-1}, say:["nergiz","Boş səhifə də xəbərdir. Oxucu onu lap yaxşı oxuyur."], log:"Neftli suyu gizlətdin."}]},
+ /* ---- 2. forty families ---- */
+ {id:"koc", at:2, title:"Qırx ailə", when:()=>true, lines:[
+   ["narr","Quraqlıqdan qaçan qırx ailə şəhərin girişində dayanıb. Arabalarda yorğan, uşaq, bir də samovar."],
+   ["woman","Bizə saray lazım deyil. Dam olsun, iş olsun. Çörəyimizi özümüz bişirərik."],
+   ["balabey","Mənim barakım boşdur. Günə on iki saat, çörək məndən. Şəhərə də hər baş üçün pul verərəm."],
+   ["kamran","Köhnə karvansara var, divarları möhkəmdir. Damını düzəltsək, qırx ailə yox, əllisi sığar."]],
+  ask:"Qırx ailə harada yaşayacaq?",
+  opts:[
+   {az:"Yer verin, taxta verin, özləri tiksin.", cost:900, fx:[["dem",0.14,14],["joy",2,14]], lean:{x:2}, rel:{zehra:1}, say:["woman","Birinci çörək sizindir, rəis. Deməyin ki, istəmirəm. Belə adətimiz var."], log:"Qırx ailəyə torpaq verdin."},
+   {az:"Karvansaranı bərpa edin, orada qalsınlar.", cost:1600, fx:[["tour",0.12,48],["joy",2,24]], lean:{m:2,x:1}, rel:{kamran:2,rustem:1}, say:["kamran","Tağların birində usta adını yazıb: 1583. Suvamadıq, saxladıq."], log:"Köhnə karvansaranı bərpa edib qırx ailəni yerləşdirdin."},
+   {az:"Balabəyin barakına göndərin.", cash:1400, fx:[["crime",0.05,20],["oil",0.08,24]], lean:{v:2}, rel:{balabey:2,zehra:-2}, later:["barak",9], say:["zehra","Uşaqları da? On iki saat, uşaqları da?"], log:"Qırx ailəni Balabəyin barakına göndərdin."}]},
+ /* ---- the stolen map ---- */
+ {id:"xerite", at:2, title:"Oğurlanmış xəritə", when:()=>G.pop>=560, lines:[
+   ["nergiz","Qapını örtün, rəis. Hacı Rüstəmin su xəritəsi yoxa çıxıb. Dünən isə Balabəy düz o damarların üstündəki torpaqları alıb."],
+   ["rustem","O xəritəni atam çəkib. Abşeronun bütün suları ordadır. Arxasında da bir şəkil var, heç vaxt başa düşməmişəm nədir."],
+   ["balabey","Qəzet nağılı! Gəlin iş adamı kimi danışaq. Siz bu söhbəti bağlayın, mən şəhərə bir məktub verim: içində yaxşı bir çek."]],
+  ask:"Balabəy cavab gözləyir.",
+  opts:[
+   {az:"Nərgiz, yazın. Hamısını.", fx:[["joy",3,18],["oil",-0.08,18]], lean:{x:2}, rel:{nergiz:3,balabey:-3}, flag:"press", say:["nergiz","Bu gecə mətbəədə işıq sönməyəcək."], log:"Oğurlanmış xəritə haqqında yazıya icazə verdin."},
+   {az:"Xəritəni qaytarın, məhkəmə olmasın.", fx:[["well",0.15,0]], lean:{m:2}, rel:{rustem:3,balabey:1}, flag:"map", say:["rustem","Qatı açılıb, küncü cırılıb. Amma yerindədir. Bu quyuların hamısını yenidən ölçəcəyəm."], log:"Rüstəmin su xəritəsini geri aldın."},
+   {az:"Çek yaxşı çekdir. Söhbət bitdi.", cash:3800, lean:{v:2}, rel:{nergiz:-3,rustem:-2,balabey:2}, flag:"bribe", say:["nergiz","Mən yazmayacağam. Amma unutmayacağam da."], log:"Xəritənin oğurluğuna pul alıb susdun."}]},
+ {id:"barak", queued:true, title:"Barakdan məktub", when:()=>true, lines:[
+   ["zehra","Bu məktubu on yaşlı bir oğlan yazıb. Hərfləri ona barakda mən öyrətmişəm, gecələr."],
+   ["narr","«Rəis əmi. Bizim barakda dam axır. Anam öskürür. Mən oxumaq istəyirəm. Səlim.»"]],
+  ask:"Səlimə cavab lazımdır.",
+  opts:[
+   {az:"Barakı bağlayın, ailələrə ev verin.", cost:1800, fx:[["joy",4,24],["oil",-0.06,18],["crime",-0.05,24]], lean:{x:3}, rel:{zehra:3,balabey:-1}, flag:"selim", say:["zehra","Səlim ev tapşırığını gətirdi. Mövzu: «Mənim evim». Üç səhifədir."], log:"Barakı bağlayıb ailələrə ev verdin."},
+   {az:"Damı düzəltsinlər, uşaqlar məktəbə getsin.", cost:600, fx:[["joy",2,18]], lean:{x:1}, rel:{zehra:1}, flag:"selim", say:["zehra","Az da olsa, bu, işıqdır."], log:"Barakın damını düzəltdirdin, uşaqları məktəbə göndərdin."},
+   {az:"Hər məktuba cavab vermək olmaz.", fx:[["joy",-3,14]], lean:{v:1}, rel:{zehra:-3}, say:["zehra","Bunu ona necə deyim? Hərfləri öyrətmişəm, bunu yox."], log:"Səlimin məktubuna cavab vermədin."}]},
+ /* ---- 3. the strike ---- */
+ {id:"tetil", at:3, title:"Buruqlar susdu", when:()=>true, lines:[
+   ["kamran","Mədənlərdə səs yoxdur. Fəhlələr işə çıxmayıb, səkkiz saatlıq iş günü istəyirlər."],
+   ["zehra","Şagirdlərim atalarını yalnız bazar günü görür, rəis. O da yatmış halda."],
+   ["balabey","Üç gün ac qalsınlar, özləri qayıdar. Siz sadəcə polisi mənim həyətimə göndərin."]],
+  ask:"Tətilin sonu necə olsun?",
+  opts:[
+   {az:"Səkkiz saat. Mən imzalayıram.", fx:[["joy",4,36],["oil",-0.08,36]], lean:{x:2}, rel:{zehra:2,balabey:-2}, say:["man","Bu axşam oğlumu sahilə aparacağam. İlk dəfə. Sağ ol, rəis."], log:"Səkkiz saatlıq iş gününü imzaladın."},
+   {az:"On saat, artıq maaş. Fərqi şəhər verir.", fx:[["joy",2,24],["cash",-90,24]], lean:{x:1,v:1}, rel:{kamran:2,balabey:1}, say:["kamran","Heç kim sevinmədi, heç kim də getmədi. Deməli, yaxşı sazişdir."], log:"Tətili on saatlıq güzəştlə bitirdin."},
+   {az:"Polis göndərin.", fx:[["oil",0.12,24],["joy",-5,14],["crime",0.06,18]], lean:{v:2}, rel:{zehra:-3,nergiz:-1,balabey:2}, say:["nergiz","Buruqlar işləyir. Küçədə isə heç kim sizə salam vermir."], log:"Tətilə polis göndərdin."}],
+  fact:"Tarixdə: 1904-cü ilin dekabrında Bakı neftçilərinin ümumi tətili sahibkarları kollektiv müqavilə bağlamağa məcbur edib."},
+ /* ---- 4. the night of the fire ---- */
+ {id:"yangin", at:4, title:"Yanğın gecəsi", when:()=>true, cam:"sea", lines:[
+   ["narr","Gecə saat üç. Buxtanın üstündə göy qırmızıdır."],
+   ["kamran","Balabəyin anbarı yanır! Külək şəhərə tərəf əsir."],
+   ["rustem","Körpüdə iyirmi fəhlə qalıb. Yanımda bir dəstə adam var, rəis. Yalnız bir dəstə."]],
+  ask:"Bir dəstən və bir neçə dəqiqən var.",
+  opts:[
+   {az:"Əvvəl adamlar. Körpüyə!", fx:[["joy",4,24]], lean:{x:2}, rel:{balabey:4,rustem:2}, flag:"elchin", say:["balabey","O iyirmi nəfərin içində oğlum Elçin var idi. Anbar… anbarı təzədən tikərəm. Sizə isə borcluyam."], log:"Yanğında əvvəl adamları xilas etdin. Aralarında Balabəyin oğlu var idi."},
+   {az:"Hamını qaldırın, ikisinə də çataq.", cost:2200, fx:[["joy",3,18]], lean:{x:1,v:1}, rel:{kamran:2,balabey:2}, flag:"elchin", say:["kamran","Səhərə qədər vedrə ötürdük. Bankir də, dülgər də eyni sırada idi."], log:"Bütün şəhəri ayağa qaldırıb yanğını söndürdün."},
+   {az:"Anbarı kəsin, yoxsa şəhər yanacaq.", cash:3000, fx:[["joy",-4,18]], lean:{v:2}, rel:{rustem:-2,balabey:-2}, say:["balabey","Mal salamatdır. Oğlum Elçin üç gün xəstəxanada yatdı. Mənimlə danışmır. Sizinlə də mən danışmaq istəmirəm."], log:"Yanğında anbarı qorudun."}]},
+ /* ---- the mountain water ---- */
+ {id:"kemer", at:4, title:"Dağın suyu", when:()=>G.pop>=1900, lines:[
+   ["kamran","Hesabladım: quyular bu şəhərə beş il çatar. Quba tərəfdə, dağın ətəyində bulaqlar var. Kəmər uzun olacaq, amma su bura öz axarı ilə gələcək."],
+   ["rustem","Qırx il quyu qazmışam, indi deyirəm: çək o kəməri. Külüngüm də dincəlsin."],
+   ["balabey",()=>relOf("balabey")>=2?"Yarısını mən verirəm. Niyə baxırsınız elə? Adamın oğlu bir dəfə olur.":"Bu şəhərdə suyu arabalarla mən satıram. O kəmər mənim cibimdən keçir, rəis."]],
+  ask:"Bu, şəhərin ən uzun işi olacaq.",
+  opts:[
+   {az:()=>relOf("balabey")>=2?"Kəməri çəkirik. Yarısı Balabəydən.":"Kəməri şəhər özü çəkir.", cost:()=>relOf("balabey")>=2?3000:6000, fx:[["water",700,0],["joy",3,36]], lean:{x:2,m:1}, rel:{kamran:3,rustem:2}, say:["rustem","Daddım. Qar dadı verir. Atam bunu içsəydi, quyuqazan olmazdı."], log:"Dağ suyunu şəhərə gətirdin."},
+   {az:"Səhmdar cəmiyyət çəksin, suyu satsın.", cash:2500, fx:[["water",450,0],["joy",-3,48]], lean:{v:2}, rel:{balabey:2,zehra:-1}, say:["zehra","Su gəldi. Kranın üstündə də qiyməti yazılıb."], log:"Dağ suyunu səhmdar cəmiyyətə tapşırdın."},
+   {az:"Hələ yox. Quyular bizi saxlayar.", lean:{}, rel:{kamran:-1}, say:["kamran","Çertyojları atmıram. Siyirmədə qalsın."], log:"Dağ suyu kəmərini təxirə saldın."}],
+  fact:"Tarixdə: Bakıya dağ suyu 1917-ci ildə Şollar kəməri ilə gəlib. Kəməri ingilis mühəndisi Uilyam Lindli layihələndirib, tikintini Tağıyev dəstəkləyib."},
+ /* ---- 5. the old wall ---- */
+ {id:"divar", at:5, title:"Qayalıqdakı divar", when:()=>true, lines:[
+   ["kamran","Otelin bünövrəsini qazırdıq, külüng daşa dəydi. Adi daş deyil: hörgüdür. Qalınlığı iki adam boyu."],
+   ["clerk","Otelin sahibləri gözləmir, rəis. Müqavilə bu gün imzalanmasa, pul başqa şəhərə gedir."],
+   ["rustem","Babam deyərdi: qayalıqda bir şəhər yatır. Biz gülərdik."]],
+  ask:"Divarın üstündə nə ucalsın?",
+  opts:[
+   {az:"Heç nə. Qazıntı başlasın.", cost:2400, fx:[["tour",0.25,0]], lean:{m:3}, rel:{rustem:3,kamran:1}, flag:"dig", say:["kamran","Divar bitmir, rəis. Dairə ilə gedir. Bu, bir şəhərin divarıdır."], log:"Qədim divarı qazıntıya açdın."},
+   {az:"Otel yanında olsun, divar həyətində qalsın.", cost:600, fx:[["tour",0.12,0],["cash",120,36]], lean:{m:1,v:1}, rel:{kamran:2}, flag:"dig", say:["clerk","Razılaşdılar! Hətta reklamında yazacaqlar: «Səhər çayı, min illik divar»."], log:"Oteli divarın yanında tikdirdin."},
+   {az:"Otel divarın yerində tikilsin.", cash:6000, fx:[["joy",-3,24],["tour",0.10,36]], lean:{v:3,m:-2}, rel:{rustem:-3,zehra:-1}, say:["rustem","Bir daşını cibimə qoydum. Heç olmasa biri qalsın."], log:"Qədim divarın yerində otel tikdirdin."}]},
+ /* ---- the vote ---- */
+ {id:"sura", at:5, title:"Şuranın səsi", when:()=>G.pop>=3100, lines:[
+   ["nergiz","Şura iclas çağırır. Gündəlikdə bir məsələ var, rəis: siz."],
+   ["balabey",()=>relOf("balabey")>=2?"Mənim səsim sizindir. Təəccüblənməyin, özüm də təəccüblənirəm. Amma başqaları var.":"Şəhəri bir müəllimə ilə bir quyuqazan idarə edir. Hesabat vaxtıdır!"],
+   ["zehra","Meydanda adamlar yığışıb. Kimi sizin üçün gəlib, kimi çörək üçün. Hamısı qulaq asır."]],
+  ask:"Səsvermədən əvvəl bir addım ata bilərsən.",
+  opts:[
+   {az:"Kitabları açın. Hər qəpiyi oxusunlar.", fx:[["joy",3,24],["crime",-0.04,36]], lean:{x:1,m:1}, rel:{nergiz:2}, say:["nergiz",()=>G.story.flag.bribe?"Oxuduq. O çek də oradadır. Amma özünüz açdınız, bunu da yazdım.":"Üç gün oxuduq. Ən böyük sirr: dəftərxana mürəkkəbi çox işlədir."], log:"Şəhərin hesablarını hamıya açdın."},
+   {az:"Meydana çıxıram. Xalqla özüm danışacağam.", gamble:()=>G.joy>=50, win:{fx:[["joy",6,30]], say:["zehra","Danışıb qurtaranda heç kim getmədi. Sonra bir nəfər əl çaldı. Sonra dəniz kimi oldu."]}, lose:{fx:[["joy",-4,14]], say:["zehra","Dinlədilər, dağılışdılar. Pis söz demədilər. Bu, daha ağırdır."]}, sub:()=>"Nəticə şəhərin əhvalından asılıdır: 50 lazımdır, indi "+Math.round(G.joy)+".", lean:{x:2}, rel:{zehra:1}, log:"Meydanda xalqla danışdın."},
+   {az:"Bir neçə səsi almaq olar.", cost:4000, fx:[["crime",0.05,36],["tax",0.05,36]], lean:{v:2}, rel:{nergiz:-3,balabey:1}, flag:"bribe", say:["clerk","Səslər sayıldı, rəis. Hamısı lehinizə. Hətta xəstə yatanınkı da."], log:"Şurada səsləri pulla aldın."}]},
+ /* ---- 6. the back of the map ---- */
+ {id:"arxa", at:6, title:"Xəritənin arxası", when:()=>true, lines:[
+   ["rustem","Əllərim daha külüng tutmur, rəis. Amma gözüm görür. Atamın xəritəsinin arxasındakı şəkil yadındadır?"],
+   ["kamran",()=>G.story.flag.dig?"Qazıntının planı ilə üst-üstə qoyduq. Hər bucaq düz gəldi. Qala, Qoşa Qapı, saray, hamam!":"Divarın qalan daşları ilə tutuşdurduq. Bu, plandır. Qala, Qoşa Qapı, saray, hamam!"],
+   ["rustem","Atam su axtarırmış, şəhər tapıb. Mən isə ömrüm boyu tərs üzünə baxmışam."],
+   ["zehra","Bir şəhər öz ürəyini iki dəfə tikə bilməz deyirlər. Gəlin yoxlayaq."]],
+  ask:"İçərişəhəri qaldırmaq vaxtıdır.",
+  opts:[
+   {az:"Xalq toplasın: hər evdən bir daş.", cash:()=>1500+Math.round(G.joy*30/50)*50, fx:[["joy",4,24]], lean:{x:1,m:2}, rel:{rustem:2,zehra:1}, say:["zehra","Səlimlə uşaqlar əl arabasında daş gətirib. Üstünə adlarını yazıblar."], log:"İçərişəhər üçün hər evdən bir daş topladın."},
+   {az:"Hamilər tapaq, adları divarda yazılsın.", cash:6000, lean:{v:1,m:1}, rel:{balabey:2}, say:["balabey","Mənim adımı kiçik yazın. Yox. Orta."], log:"İçərişəhər üçün hamilər tapdın."},
+   {az:"Şəhər özü tikəcək, usta kimi, tələsmədən.", fx:[["tour",0.20,0]], lean:{m:3}, rel:{kamran:2,rustem:2}, say:["kamran","Hər daşı əllə yonuruq. Yavaşdır. Elə olmalıdır."], log:"İçərişəhəri ustaların əlinə tapşırdın."}]},
+ /* ---- the end ---- */
+ {id:"son", at:7, title:"Küləyin səsi", when:()=>true, finale:true, lines:[
+   ["narr",()=>AY[G.month]+" "+G.year+". "+fmt(G.pop)+" sakin. Boş sahil daha boş deyil."],
+   ["nergiz",()=>{ const w=did("gelis",0)?"«Hər evə su və işıq gələcək»":did("gelis",1)?"«Bura neftin paytaxtı olacaq»":"«Elə şəhər quracağıq ki, nəvələr tanısın»";
+     const kept=did("gelis",0)?(G.wtR||0)>0.97&&(G.pwR||0)>0.97:did("gelis",1)?(G.rigs||0)>=4:!!(G.built&&G.built.icheri)&&!did("divar",2);
+     if(G.story.d.gelis==null) return "Arxivdə ilk nömrəmizi tapdım. Orada yazmışam: «Burada bir şəhər olacaq.» Rəis, düz yazmışam."; return "1900-cü ilin qəzetini tapdım. Bir cümlə: "+w+". "+(kept?"Rəis, belə şeyi az yazıram: söz tutulub.":"Sözün yarısı tutulub. O biri yarısı hələ qabaqdadır.") }],
+   ["zehra",()=>relOf("zehra")>=2?"Səlim indi mühəndis Kamranın köməkçisidir. Lampanı ona verdim. Yağı hələ var.":relOf("zehra")<=-2?"Məktəblərin çoxunu özümüz açdıq. Sizsiz. Yenə də gəlmisiniz, buyurun, əyləşin.":"Zəng səsini eşidirsiniz? Üç məktəb eyni anda çalır."],
+   ["balabey",()=>relOf("balabey")>=2?"Mən bu şəhəri almaq istəyirdim. Axırda o məni aldı. Elçinin toyuna gəlin.":relOf("balabey")<=-2?"Hələ də razı deyiləm. Amma pəncərəmdən baxıram, gözəl görünür. Bunu qəzetə yazmayın.":"Bilirsiniz, yaxşı rəqib yaxşı ortaqdan bahadır."],
+   ["rustem","Qulaq as, rəis. Torpağın altında indi üç səs var. Su, neft, bir də adam ayaqları. Üçüncüsünü sən gətirdin."]],
+  ask:"", opts:[{az:"Şəhərə bax", end:true}]},
+];
+/* what the city became: read from the three leanings, the mood and what was hidden */
+function storyEnding(){
+  const L=G.story.lean, mx=Math.max(L.x,L.v,L.m), mn=Math.min(L.x,L.v,L.m);
+  if(G.joy<42&&L.v===mx) return {id:"qefes", az:"Qızıl Qəfəs", t:"Şəhər zəngindir, işıqları gecə də sönmür. Amma axşamlar küçələr tez boşalır. Pul gəldi, söhbət getdi. Onu geri qaytarmaq hələ gec deyil.", fx:[["tax",0.10,0]]};
+  if(mx-mn<=3) return {id:"kulek", az:"Küləklər Şəhəri", t:"Nə yalnız neft, nə yalnız daş, nə yalnız çörək. Xəzri ilə Gilavar burada bir-birinə yol verir. Tarazlıq tapmaq ən çətini idi.", fx:[["joy",4,0],["tour",0.10,0]]};
+  if(L.x===mx) return {id:"xalq", az:"Xalqın Şəhəri", t:"Burada küçələrin adını sakinlər seçir. Zavodlar saat beşdə susur, bulvar o saat dolur. Heç kim «rəis» demir, adınla çağırırlar.", fx:[["joy",6,0]]};
+  if(L.m===mx) return {id:"yaddas", az:"Yaddaş Şəhəri", t:"Hər daşın bir hekayəsi var, hər uşaq onu danışa bilir. Dünyanın o başından bu divarlara toxunmağa gəlirlər.", fx:[["tour",0.30,0]]};
+  return {id:"neft", az:"Neft Paytaxtı", t:"Birjalarda bu şəhərin adı qiymətlə bir yerdə çəkilir. Gəmilər növbədədir. Alov Bakının üstündə heç vaxt sönmür.", fx:[["oil",0.20,0],["tax",0.05,0]]};
+}
+
+/* ---- şəhər hadisələri: what happens between the chapters ---- */
+const EVENTS=[
+ {id:"toy", title:"Toy karvanı", pop:90, lines:[["man",()=>"Rəis, qızımın toyudur. Üç yüz qonaq var, həyətə sığmırıq. Baş küçəni bir axşamlığa bizə verin!"]], opts:[
+   {az:"Küçəni bağlayın, mən də gəlirəm.", cost:()=>S50(120), fx:[["joy",3,5]], lean:{x:1}, say:["man","Yallının başında yeriniz hazırdır!"]},
+   {az:"Meydanda olsun, küçə işləsin.", fx:[["joy",1,4]], say:["man","Meydan da yaxşıdır. Çalğıçılar artıq gedir."]},
+   {az:"İcazə yoxdur.", fx:[["joy",-2,4]], say:["man","Eybi yox… Damda oynayarıq."]}]},
+ {id:"baliq", title:"Neftli torlar", pop:300, when:()=>(G.rigs||0)>0, lines:[["sailor","Torlarımız qara çıxır, rəis. Balıq neft qoxuyur, bazarda heç kim almır."]], opts:[
+   {az:"Zərəri ödəyin.", cost:()=>S50(260), fx:[["joy",2,8]], lean:{x:1}, say:["sailor","İlk təmiz ovdan bir nərə sizə."]},
+   {az:"Buruqlara süzgəc taxılsın.", fx:[["oil",-0.06,14],["joy",3,14]], lean:{x:1,m:1}, rel:{balabey:-1}, say:["kamran","Bir az yavaşlayacaq. Dəniz isə qalacaq."]},
+   {az:"Neft balıqdan bahadır.", fx:[["joy",-3,10]], lean:{v:1}, say:["sailor","Dəniz də belə düşünürdü ki, bizdən bahadır."]}]},
+ {id:"sermaye", title:"Qonaq sərmayəçi", pop:350, lines:[["clerk","Rəis, xaricdən bir bankir gəlib. Bu gün pul verir, əvəzində iki il vergi güzəşti istəyir."]], opts:[
+   {az:"Razıyıq.", cash:()=>S50(1100), fx:[["tax",-0.06,24]], lean:{v:1}, say:["clerk","İmza qurumamış çamadanı açdı."]},
+   {az:"Güzəşt yox, ortaqlıq olsun.", cost:()=>S50(500), fx:[["cash",()=>S50(60),18]], lean:{v:1}, rel:{kamran:1}, say:["clerk","Uzun danışdı, axırda əl verdi."]},
+   {az:"Şəhər satılmır.", fx:[["joy",2,8]], lean:{x:1}, rel:{nergiz:1}, say:["nergiz","Bu cümləni başlığa çıxarıram."]}]},
+ {id:"teatr", title:"Səyyar teatr", pop:200, lines:[["woman","Truppamız üç ay yoldadır. Bizə bir səhnə verin, şəhərə bir tamaşa verək."]], opts:[
+   {az:"Səhnə də verək, işıq da.", cost:()=>S50(300), fx:[["tour",0.18,12],["joy",2,8]], lean:{m:2}, rel:{zehra:1}, say:["zehra","Axırıncı sıradakılar ayaq üstə ağlayırdı. Mən də."]},
+   {az:"Bazar meydanında oynasınlar.", fx:[["tour",0.06,6],["joy",1,6]], lean:{m:1}, say:["woman","Bazar da səhnədir. Tamaşaçısı daha səslidir."]},
+   {az:"İndi vaxtı deyil.", fx:[["joy",-1,4]], say:["woman","Vaxt heç vaxt olmur, rəis. Ona görə də oynayırıq."]}]},
+ {id:"corek", title:"Çörəyin qiyməti", pop:250, lines:[["woman","Bir həftədə çörək iki dəfə bahalaşıb. Un dəyirmanı bir nəfərin əlindədir."]], opts:[
+   {az:"Şəhər un alsın, ucuz satsın.", cost:()=>S50(380), fx:[["joy",3,10]], lean:{x:2}, say:["woman","Növbədə bu gün heç kim dalaşmadı."]},
+   {az:"İkinci dəyirmana torpaq verin.", cost:()=>S50(150), fx:[["joy",1,8],["tax",0.03,18]], lean:{v:1}, rel:{kamran:1}, say:["kamran","İki dəyirman, bir qiymət. Rəqabət də mühəndislikdir."]},
+   {az:"Bazar özü düzəldər.", fx:[["joy",-3,8],["tax",0.04,8]], lean:{v:1}, say:["woman","Bazar düzələnə qədər uşaqlar nə yesin?"]}]},
+ {id:"usaq", title:"İtmiş uşaq", pop:180, lines:[["zehra","Balaca Nuru axşamdan yoxdur. Altı yaşı var. Son dəfə quyuların yanında görüblər."]], opts:[
+   {az:"Bütün işləri dayandırın, hamı axtarsın.", cost:()=>S50(140), fx:[["joy",4,8]], lean:{x:2}, rel:{zehra:1,rustem:1}, say:["rustem","Tapdım! Köhnə quyunun içində oturub ulduz sayırdı. Gündüz də görünürlər oradan."]},
+   {az:"Polis axtarsın.", fx:[["joy",1,5]], say:["rustem","Polisdən qabaq mən tapdım. Ayaq səsini torpaqdan eşitdim."]}]},
+ {id:"xalca", title:"Xalçaçılar arteli", pop:300, lines:[["woman","On iki toxucuyuq. Dəzgah var, ip var, pul yoxdur. Borc verin, qaytararıq."]], opts:[
+   {az:"Şəhər borc versin.", cost:()=>S50(420), fx:[["cash",()=>S50(48),16],["tour",0.05,24]], lean:{m:2}, say:["woman","Birinci xalçanın naxışı sizin şəhərin planıdır. Küçələri düz çıxıb."]},
+   {az:"İdarə üçün bir xalça alaq.", cost:()=>S50(120), fx:[["joy",1,6]], lean:{m:1}, say:["woman","Ayağınızın altına yox, divara vurun, rəis."]},
+   {az:"Artel öz yolunu tapsın.", say:["woman","Taparıq. Biz düyünü də tək vururuq."]}]},
+ {id:"futbol", title:"Gəmi komandası", pop:500, lines:[["sailor","Limandakı gəminin heyəti bizim cavanları futbola çağırır. Mərc də var!"]], opts:[
+   {az:"Meydançanı hazırlayın!", cost:()=>S50(160), gamble:()=>Math.random()<0.55, win:{fx:[["joy",5,8]],say:["nergiz","3:2! Axırıncı qolu çörəkçinin şagirdi vurdu. Şəhər yatmır."]}, lose:{fx:[["joy",2,5]],say:["nergiz","1:4. Amma o bir qolu il boyu danışacaqlar."]}, sub:"Udsaq da, uduzsaq da şəhər baxacaq.", lean:{x:1}},
+   {az:"İş vaxtıdır, oyun vaxtı deyil.", fx:[["joy",-1,4],["tax",0.02,4]], lean:{v:1}, say:["sailor","Onda gəmi gedir. Topu sizə qoyub getdilər."]}]},
+ {id:"cereyan", title:"Oğurlanan cərəyan", pop:600, lines:[["kamran","Kənar məhəllədə naqilə qarmaq atıblar. Gecə işıqları var, hesabları yox."]], opts:[
+   {az:"Onları qanuni qoşun, şəhər ödəsin.", cost:()=>S50(280), fx:[["joy",3,10],["crime",-0.03,14]], lean:{x:2}, say:["kamran","Naqillər qaydasındadır. Biri mənə çay verdi, stəkanı elektrik lampasının altında."]},
+   {az:"Cərimələyin.", cash:()=>S50(220), fx:[["joy",-3,8]], lean:{v:1}, say:["kamran","Pul yığıldı. Küçə qaranlıqdır."]},
+   {az:"Görməmişik.", fx:[["crime",0.03,12]], say:["kamran","Mən gördüm, rəis. Amma yaxşı."]}]},
+ {id:"hekim", title:"Yolüstü həkim", pop:400, lines:[["man","Həkiməm, peyvənd gətirmişəm. Üç günə bütün uşaqları vura bilərəm. Dərmanın pulu lazımdır."]], opts:[
+   {az:"Bütün uşaqlara.", cost:()=>S50(340), fx:[["joy",3,14],["dem",0.05,14]], lean:{x:2}, rel:{zehra:1}, say:["zehra","Hamısı ağladı, hamısı konfet aldı. Bu qış sinif dolu olacaq."]},
+   {az:"Yalnız ödəyə bilənlərə.", cash:()=>S50(90), fx:[["joy",-2,10]], lean:{v:1}, say:["man","Yarısı qaldı. Qutunu bağlayıram."]}]},
+ {id:"telebe", title:"Parlaq tələbə", pop:700, lines:[["zehra","Şagirdim Leyla riyaziyyatdan məni ötüb. Avropada oxuya bilər. Yolu uzaqdır, pulu yoxdur."]], opts:[
+   {az:"Şəhər təqaüd versin.", cost:()=>S50(450), lean:{x:2}, rel:{zehra:2}, later:["leyla",22], say:["zehra","Qatara minəndə bir söz dedi: «Qayıdacağam.»"]},
+   {az:"Balabəydən xahiş edək.", need:()=>relOf("balabey")>=1, sub:"Balabəylə aran yaxşı olmalıdır.", lean:{x:1}, rel:{balabey:1}, later:["leyla",22], say:["balabey","Bir qız? Avropada? …Yaxşı. Elçin də ondan utanıb oxuyar."]},
+   {az:"İndi pul yoxdur.", rel:{zehra:-1}, say:["zehra","Mən gözləyə bilərəm. O yox."]}]},
+ {id:"leyla", queued:true, title:"Leyla qayıdır", lines:[["narr","Limanda bir gənc qadın gəmidən düşür. Əlində bir çamadan, bir də boru kimi bükülmüş çertyoj."],["kamran","Rəis, mənim stansiyamda üç səhv tapdı. Üçü də düzdür. Onu işə götürürəm."]], opts:[
+   {az:"Xoş gəldin, mühəndis Leyla.", fx:[["cash",()=>S50(90),36],["joy",3,18]], lean:{x:1}, rel:{kamran:1,zehra:2}, say:["zehra","Dedim axı. Qayıtdı."], log:"Təqaüd verdiyin Leyla mühəndis kimi qayıtdı."}]},
+ {id:"kitab", title:"Köhnə əlyazmalar", pop:500, lines:[["clerk","Bir alverçi sandıq dolusu əlyazma gətirib. Bu axşam gəmi ilə aparır. İçində Abşeronun köhnə salnaməsi də var."]], opts:[
+   {az:"Hamısını alın.", cost:()=>S50(400), fx:[["tour",0.08,0]], lean:{m:3}, rel:{rustem:1}, say:["clerk","Vərəqlərin arasında qurudulmuş zəfəran var idi. Hələ də iyi gəlir."]},
+   {az:"Təkcə salnaməni.", cost:()=>S50(120), lean:{m:1}, say:["clerk","Aldıq. Qalan sandığa çox baxdı."]},
+   {az:"Aparsın.", lean:{m:-1}, say:["clerk","Gəmi getdi."]}]},
+ {id:"foto", title:"Fotoqraf", pop:350, lines:[["man","Mən şəhərləri çəkirəm. Sizinkini də çəkmək istəyirəm, olduğu kimi: gözəlini də, palçığını da."]], opts:[
+   {az:"Hər yeri göstərin.", gamble:()=>G.joy>=48, win:{fx:[["tour",0.20,14]],say:["man","Bu kart Parisdə sərgidə idi. Üstündə yazmışam: «Bakı gülümsəyir.»"]}, lose:{fx:[["tour",-0.08,8],["joy",1,6]],say:["man","Dürüst şəkillər çıxdı. Çox dürüst."]}, sub:()=>"Əhval 48-dən yuxarıdırsa, şəkillər gözəl çıxar (indi "+Math.round(G.joy)+").", lean:{x:1}},
+   {az:"Yalnız mərkəzi çəksin.", fx:[["tour",0.08,10]], say:["man","Gözəl çıxdı. Bir az da boş."]}]},
+ {id:"novruz", title:"Novruz hazırlığı", pop:120, when:()=>G.month===1||G.month===2, lines:[["zehra","Novruza az qalıb. Uşaqlar səməni göyərdir, küçələrdə tonqal yeri axtarırlar."]], opts:[
+   {az:"Hər məhəllədə tonqal və plov!", cost:()=>S50(220), fx:[["joy",5,6],["tour",0.10,4]], lean:{m:1,x:1}, rel:{zehra:1}, say:["rustem","Üç dəfə tullandım tonqaldan. Dizim dördüncüyə qoymadı."]},
+   {az:"Meydanda bir böyük tonqal.", cost:()=>S50(70), fx:[["joy",2,4]], lean:{m:1}, say:["zehra","Bütün şəhər bir alovun ətrafına yığışdı."]},
+   {az:"Hər həyət özü qalasın.", fx:[["joy",1,3]], say:["zehra","Həyətlərdən tüstü qalxır. Kasıb, amma isti bayramdır."]}]},
+];
+const sceneById=id=>STORY.find(s=>s.id===id)||EVENTS.find(s=>s.id===id);
+const val=v=>typeof v==="function"?v():v;
+
+/* ---- the chips: what an option does, in the player's words ---- */
+const FX_AZ={joy:["əhval",0],crime:["cinayət",1,1],tax:["vergi gəliri",1],oil:["neft gəliri",1],tour:["turist",1],thirst:["su sərfi",1,1],dem:["ev tələbatı",1],cash:["₼/ay",2],water:["su",0],well:["quyu suyu",1]};
+function fxChip(k,v,mo){
+  const f=FX_AZ[k], n=f[1]===1?Math.round(Math.abs(v)*100)+"%":fmt(Math.abs(Math.round(v)));
+  const bad=(v<0)!==!!f[2];
+  return {bad,t:(v<0?"−":"+")+(f[1]===2?"₼"+n+" / ay":n+(f[1]===1?" ":" ")+f[0])+(mo?" · "+(mo>=24&&mo%12===0?mo/12+" il":mo+" ay"):" · həmişəlik")};
+}
+function optChips(o){
+  const c=[], cost=val(o.cost)||0, cash=val(o.cash)||0;
+  if(cost) c.push({bad:true,t:"−₼"+fmt(cost)});
+  if(cash) c.push({bad:false,t:"+₼"+fmt(cash)});
+  for(const [k,v,mo] of o.fx||[]) c.push(fxChip(k,val(v),mo));
+  return c;
+}
+function addFx(list,src){ if(!G.fx) G.fx=[]; for(const [k,v,mo] of list||[]) G.fx.push({k,v:val(v),u:mo?G.tick+mo:0,s:src||""}) }
+
+/* ---- playing a scene ---- */
+let scene=null, sceneCam=null;
+let sceneEndAt=-1e9;                              /* two scenes never come back to back */
+const reducedMotion=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+const storyOn=()=>!!G&&!G.scn&&settings.story!==false;
+function sceneSpot(k){
+  if(k==="well"){ const b=G.blds.find(q=>q&&q.key==="well"); if(b) return {x:b.x+0.5,y:b.y+0.5,z:1.5} }
+  if(k==="sea"){ const b=G.blds.find(q=>q&&(DEFS[q.key].offshore||DEFS[q.key].oil)); if(b) return {x:b.x+0.5,y:b.y+0.5,z:1.1} }
+  return null;
+}
+function openScene(sc,done){
+  if(scene||!sc) return false;
+  if(window.sfx) sfx("open");
+  scene={sc,i:0,phase:"say",was:G.speed,done:done||null,full:"",shown:0,after:null,ref:document.activeElement};
+  setSpeed(0); closeMenus(); plan=null; rect=null; $("tip").style.display="none";
+  sceneCam=sc.cam?sceneSpot(sc.cam):null;
+  document.body.classList.add("scene"); $("scene").classList.remove("hide");
+  $("scTitle").textContent=sc.title||"";
+  sceneLine(); $("scNext").focus({preventScroll:true});
+  return true;
+}
+function sceneSay(who,text){
+  const c=CAST[who]||CAST.man, el=$("scPic");
+  if(el.dataset.who!==who){ el.dataset.who=who; el.innerHTML=portrait(who); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in") }
+  $("scWho").textContent=c.az; $("scRole").textContent=c.r;
+  scene.full=text; scene.shown=reducedMotion()?text.length:0; $("scText").textContent=text.slice(0,scene.shown);
+  $("scLive").textContent=(c.az?c.az+": ":"")+text;
+}
+function sceneLine(){
+  const L=scene.sc.lines[scene.i];
+  $("scOpts").innerHTML=""; $("scAsk").textContent=""; $("scFact").textContent="";
+  $("scene").classList.remove("asking");
+  $("scNext").classList.remove("hide"); $("scSkip").classList.toggle("hide",scene.i>=scene.sc.lines.length-1);
+  $("scNext").textContent="Davam";
+  sceneSay(val(L[0]),val(L[1]));
+}
+function sceneNext(){
+  if(!scene) return;
+  if(scene.shown<scene.full.length){ scene.shown=scene.full.length; $("scText").textContent=scene.full; return }
+  if(scene.phase==="ask") return;
+  if(scene.phase==="after"){ closeScene(); return }
+  scene.i++;
+  if(scene.i<scene.sc.lines.length){ sceneLine(); return }
+  sceneAsk();
+}
+function sceneAsk(){
+  scene.phase="ask"; scene.i=scene.sc.lines.length-1;
+  const sc=scene.sc, free=modeNow().free;
+  scene.shown=scene.full.length; $("scText").textContent=scene.full;
+  $("scene").classList.add("asking"); $("scNext").classList.add("hide"); $("scSkip").classList.add("hide");
+  $("scAsk").textContent=val(sc.ask)||"";
+  $("scOpts").innerHTML=sc.opts.map((o,i)=>{
+    const cost=val(o.cost)||0, poor=!free&&cost>G.cash, no=poor||(o.need&&!o.need()), sub=val(o.sub)||"";
+    return `<button class="so" data-o="${i}"${no?" disabled":""}><b>${escH(val(o.az))}</b>${sub?`<i>${escH(sub)}</i>`:""}<span>${
+      optChips(o).map(c=>`<em class="${c.bad?"n":"y"}">${escH(c.t)}</em>`).join("")}${poor?`<em class="n">xəzinədə çatmır</em>`:""}</span></button>`;
+  }).join("");
+  $("scOpts").querySelectorAll(".so").forEach(b=>b.onclick=e=>{ e.stopPropagation(); scenePick(+b.dataset.o) });
+  const f=$("scOpts").querySelector(".so:not([disabled])"); if(f) f.focus({preventScroll:true});
+}
+/* the decision itself, apart from the screen, so a test can make one without a page to press */
+function applyChoice(sc,i){
+  if(!G.story) G.story=newStory();
+  const o=sc.opts[i], T=G.story, free=modeNow().free;
+  const cost=val(o.cost)||0, cash=val(o.cash)||0;
+  if((!free&&cost>G.cash)||(o.need&&!o.need())) return null;
+  let r=o;
+  if(o.gamble) r={...o,...(o.gamble()?o.win:o.lose)};
+  if(!free) G.cash+=cash-cost;
+  addFx(r.fx,sc.title);
+  for(const k in o.lean||{}) T.lean[k]=(T.lean[k]||0)+o.lean[k];
+  for(const k in o.rel||{}) T.rel[k]=clamp((T.rel[k]||0)+o.rel[k],-6,8);
+  if(o.flag) T.flag[o.flag]=1;
+  if(o.later) T.q.push({id:o.later[0],at:G.tick+o.later[1]});
+  T.d[sc.id]=i; T.seen[sc.id]=1;
+  const ev=EVENTS.includes(sc);
+  if(ev) T.ev.seen[sc.id]=G.tick;
+  if(o.log||!ev) T.log.push({y:G.year,m:G.month,t:sc.title,az:o.log||val(o.az)});
+  if(T.log.length>60) T.log.shift();
+  dockDirty=true; dirtyOver=true;
+  return r;
+}
+function scenePick(i){
+  if(!scene||scene.phase!=="ask") return;
+  const sc=scene.sc;
+  if(sc.opts[i].end){ const T=G.story, e=storyEnding(); T.seen[sc.id]=1; T.end=e.id; addFx(e.fx,e.az); T.log.push({y:G.year,m:G.month,t:sc.title,az:"Şəhər öz adını tapdı: "+e.az+"."}); closeScene(); endingCard(e); return }
+  const r=applyChoice(sc,i); if(!r) return;
+  if(window.sfx) sfx("goal");
+  $("scOpts").innerHTML=""; $("scAsk").textContent=""; $("scene").classList.remove("asking");
+  scene.phase="after"; $("scNext").classList.remove("hide"); $("scNext").textContent="Şəhərə qayıt";
+  if(r.say) sceneSay(val(r.say[0]),val(r.say[1])); else { closeScene(); return }
+  $("scFact").textContent=sc.fact||"";
+  $("scNext").focus({preventScroll:true});
+}
+function closeScene(){
+  if(!scene) return;
+  const s=scene; scene=null; sceneCam=null; sceneEndAt=performance.now();
+  document.body.classList.remove("scene"); $("scene").classList.add("hide");
+  if(s.ref&&document.contains(s.ref)&&s.ref!==document.body) s.ref.focus({preventScroll:true}); else if(document.activeElement) document.activeElement.blur();
+  if(s.was>0&&G.speed===0) setSpeed(s.was);
+  updateTiles(); renderDock(true); save();
+  if(s.done) s.done();
+}
+function endingCard(e){
+  if(G.speed>0) cardWas=G.speed; setSpeed(0);
+  const T=G.story;
+  if(window.sfx) sfx("chapter");
+  openSheet(`<h2>${e.az}</h2><p class="lede">${e.t}</p>
+   <div class="rows"><div class="row"><span>${1900}–${G.year}</span><b>${fmt(G.pop)} sakin</b></div>
+   <div class="row"><span>Əhval</span><b>${Math.round(G.joy)} / 100</b></div></div>
+   <h3>Sənin qərarların</h3>${storyLog()}
+   <p class="hint">Hekayə bitdi, şəhər yox. Tikməyə davam edə bilərsən; başqa qərarlar başqa sonluğa aparır.</p>
+   <div class="btnrow"><button class="btn primary" data-close>Şəhərə qayıt</button></div>`);
+}
+/* ---- what comes next: called twice a second from frame(), and never on top of anything ---- */
+function storyDue(){
+  if(!G.story) G.story=newStory();
+  const T=G.story;
+  const q=T.q.findIndex(e=>G.tick>=e.at);
+  if(q>=0){ const id=T.q[q].id; T.q.splice(q,1); const s=sceneById(id); if(s&&!T.seen[id]) return s }
+  for(const s of STORY){
+    if(s.queued||T.seen[s.id]||s.at!==G.goal) continue;
+    let ok=false; try{ ok=s.when() }catch(e){}
+    if(ok) return s;
+  }
+  if(T.ev.next){ const s=sceneById(T.ev.next); T.ev.next=""; return s||null }
+  return null;
+}
+function stepStory(){
+  if(QUICK||!storyOn()||scene||window.__intro||tour||plan||rect||moveSrc||scrim.classList.contains("on")||document.body.classList.contains("buildopen")||performance.now()-sceneEndAt<8000) return;
+  const s=storyDue(); if(s) openScene(s);
+}
+/* once a month: effects run out, and now and then something happens */
+function storyMonth(){
+  if(G.fx&&G.fx.length) G.fx=G.fx.filter(e=>!e.u||e.u>G.tick);
+  if(!storyOn()) return;
+  if(!G.story) G.story=newStory();
+  const E=G.story.ev;
+  if(E.next||G.tick-E.last<3||G.pop<90||(G.tick-E.last<7&&Math.random()>0.45)) return;
+  const c=EVENTS.filter(e=>!e.queued&&G.pop>=(e.pop||0)&&(E.seen[e.id]==null||G.tick-E.seen[e.id]>40)&&(!e.when||e.when()));
+  if(!c.length) return;
+  /* the ones never seen come first, so the first years do not repeat themselves */
+  const fresh=c.filter(e=>E.seen[e.id]==null), pool=fresh.length?fresh:c;
+  E.next=pool[Math.floor(Math.random()*pool.length)].id; E.last=G.tick;
+}
+/* a game saved before there was a story joins it at the chapter it has reached */
+function storyCatchUp(){ G.story=newStory(); G.fx=G.fx||[]; for(const s of STORY) if(!s.queued&&s.at<G.goal) G.story.seen[s.id]=1; if(G.goal>0||G.blds.some(Boolean)) G.story.seen.gelis=1; if(G.goal>=CHAPTERS.length) G.story.seen.son=1 }
+
+/* ---- salnamə: the sheet that remembers ---- */
+function storyLog(){
+  const L=(G.story&&G.story.log)||[];
+  return L.length?`<div class="chron">${L.slice().reverse().map(e=>`<div><time>${AY[e.m].slice(0,3)} ${e.y}</time><div><b>${escH(e.t)}</b><span>${escH(e.az)}</span></div></div>`).join("")}</div>`
+    :`<p class="lede">Hələ qərar verilməyib.</p>`;
+}
+function sheetChronicle(){
+  if(!G.story) G.story=newStory();
+  const T=G.story, mx=Math.max(6,T.lean.x,T.lean.v,T.lean.m);
+  const mind=n=>n>=4?"sənə inanır":n>=1?"səninlədir":n===0?"baxır, gözləyir":n>-3?"incikdir":"sənə qarşıdır";
+  const fxs=(G.fx||[]).map(e=>{ const c=fxChip(e.k,e.v,e.u?Math.max(1,e.u-G.tick):0); return `<em class="${c.bad?"n":"y"}" title="${escH(e.s||"")}">${escH(c.t)}</em>` }).join("");
+  openSheet(`<h2>Salnamə</h2>
+   <p class="lede">Verdiyin qərarlar, onların izi və səninlə bu şəhəri quranlar.${G.scn?" Ssenaridə hekayə söndürülür.":""}</p>
+   <div class="cast">${["rustem","zehra","kamran","balabey","nergiz"].map(k=>`<div class="pp"><div class="pic">${portrait(k)}</div><b>${CAST[k].az}</b><span class="${T.rel[k]<0?"n":T.rel[k]>0?"y":""}">${mind(T.rel[k])}</span></div>`).join("")}</div>
+   <h3>Şəhər nəyə çevrilir</h3>
+   <div class="leans">${["x","v","m"].map(k=>`<div class="ln ${k}"><span>${LEAN_AZ[k]}</span><i><u style="width:${Math.round(clamp(T.lean[k]/mx,0,1)*100)}%"></u></i><b>${T.lean[k]}</b></div>`).join("")}</div>
+   ${fxs?`<h3>Qərarların izi</h3><div class="fxs">${fxs}</div>`:""}
+   <h3>Qərarlar</h3>${storyLog()}
+   <label class="switch" style="margin-top:12px"><input type="checkbox" id="stOn"${settings.story===false?"":" checked"}><span>Hekayə və hadisələr</span></label>
+   <div class="btnrow"><button class="btn primary" data-close>Şəhərə qayıt</button></div>`);
+  $("stOn").onchange=e=>{ settings.story=e.target.checked; saveSettings() };
+}
+/* typing, and the camera that drifts to what is being talked about */
+function sceneStep(dt){
+  if(!scene) return;
+  if(scene.shown<scene.full.length){ scene.shown=Math.min(scene.full.length,scene.shown+dt*0.055); $("scText").textContent=scene.full.slice(0,Math.floor(scene.shown)) }
+  if(sceneCam){ const k=1-Math.pow(0.0018,dt/1000); cam.tx+=(sceneCam.x-cam.tx)*k; cam.ty+=(sceneCam.y-cam.ty)*k; cam.tz+=(sceneCam.z-cam.tz)*k; clampCam() }
+}
+$("scNext").onclick=e=>{ e.stopPropagation(); sceneNext() };
+$("scSkip").onclick=e=>{ e.stopPropagation(); if(scene&&scene.phase==="say") sceneAsk() };
+$("scene").onclick=()=>{ if(scene&&scene.phase!=="ask"&&!(scene.phase==="after"&&scene.shown>=scene.full.length)) sceneNext() };
+/* while a scene is on, the keys belong to it */
+document.addEventListener("keydown",e=>{
+  if(!scene) return;
+  if(e.key==="Tab"){
+    const f=[...$("scene").querySelectorAll("button:not([disabled])")].filter(b=>b.offsetParent!==null); if(!f.length) return;
+    const i=f.indexOf(document.activeElement); e.preventDefault(); e.stopImmediatePropagation();
+    f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); return;
+  }
+  e.stopImmediatePropagation();
+  if(scene.phase==="ask"){
+    const n=+e.key; if(n>=1&&n<=scene.sc.opts.length){ e.preventDefault(); scenePick(n-1) }
+    const L=[...$("scOpts").querySelectorAll(".so:not([disabled])")], i=L.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"||e.key==="ArrowRight"){ e.preventDefault(); if(L.length) L[(i+1)%L.length].focus() }
+    if(e.key==="ArrowUp"||e.key==="ArrowLeft"){ e.preventDefault(); if(L.length) L[(i-1+L.length)%L.length].focus() }
+    return;
+  }
+  if(e.key==="Escape"){ e.preventDefault(); if(scene.phase==="say") sceneAsk(); else closeScene(); return }
+  if(e.key==="Enter"||e.code==="Space"){ e.preventDefault(); if(!e.repeat) sceneNext() }
+},true);
 
 /* ============================= the tutorial =============================
    Ordered steps for the first ten minutes, one at a time, each with the dock button it needs lit,
@@ -5012,7 +5678,7 @@ const TUT=[
  {id:"pipe",  az:"Su kəməri", tool:"pipe",
   t:"Su Kəməri (P): quyudan evlərə kəmər çək. Kəmərdən üç xana məsafədəki hər tikili su alır. 4 evə su çatdır.", prog:()=>[resWith("wt"),4], unit:"ev"},
  {id:"time",  az:"Zaman", tool:"",
-  t:()=>"Space — dayandır / davam et. Yuxarıdakı sürət düyməsi ½×-dən 80×-ə qədər dəyişir: sürətlən və tarixin necə axdığını gör."+(G.speed===0?" (Oyun hazırda dayanıb.)":""),
+  t:()=>"Space — dayandır / davam et. Yuxarıdakı sürət düyməsi ½×-dən 40×-ə qədər dəyişir: sürətlən və tarixin necə axdığını gör."+(G.speed===0?" (Oyun hazırda dayanıb.)":""),
   enter:()=>{ tutFlag.fast=G.speed>=3 }, prog:()=>[tutFlag.fast?1:0,1], unit:"sürət"},
  {id:"pop",   az:"Sakinlər gəlir", tool:"",
   t:()=>"Evlər elektrik və su alanda adamlar köçür. 40 sakinə çat. Plot böyümürsə üstünə kliklə — nəyin çatmadığını deyir."+(G.speed===0?" Oyun dayanıb — Space ilə davam et.":""),
@@ -5587,7 +6253,7 @@ function updateTip(p){
   if(!d.terra){
     const chk0=canPlace(tool,hover.x,hover.y,brushRot);
     setCursor(chk0.ok?"crosshair":"not-allowed");
-    el.textContent=chk0.ok?("₼"+fmt(d.cost)+(d.aquifer?" · yeraltı su "+Math.round(aquiferAt(hover.x,hover.y)*100)+"%":"")):chk0.why+(d.aquifer?" ("+Math.round(aquiferAt(hover.x,hover.y)*100)+"%)":"");
+    el.textContent=chk0.ok?("₼"+fmt(d.cost)+(d.aquifer?" · şəhərə +"+Math.round(wellGain(hover.x,hover.y))+" su":"")):chk0.why+(d.aquifer?" ("+Math.round(aquiferAt(hover.x,hover.y)*100)+"%)":"");
     el.style.color=chk0.ok?"var(--accent-2)":"var(--bad)";
     el.style.display="block";
     el.style.transform="translate("+(p.sx+18)+"px,"+(p.sy+16)+"px)";
@@ -5606,7 +6272,7 @@ function updateTip(p){
   el.style.left="0"; el.style.top="0";
 }
 const pickTool=(t,c)=>{ moveSrc=null; tool=t; curCat=c; sel=null; if(window.sfx) sfx("select");
-  if(DEFS[t].under||DEFS[t].showUg) setView(true); else if(!DEFS[t].tool&&ugView) setView(false);
+  viewFor(t);
   renderInspect(); renderDock(true); updateChrome(true); closeBuild() };
 /* one key, several tools of one family: the first press takes the first one
    open to the city, each press after that takes the next */
@@ -5652,7 +6318,7 @@ document.addEventListener("keydown",e=>{
   if(k==="y") cycleTool(["carpark","garage"],"transit");
   if(k==="c") pickTool("cable","under");
   if(k==="m") pickTool("mtunnel","under");
-  if(k==="u"){ setView(!ugView); return }
+  if(k==="u"){ ugAuto=false; setView(!ugView); return }
   if(k==="z"&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); sheetHub(); return }
   if(k==="i") pickTool("pipette","tools");
   if(k==="j") pickTool("mover","tools");
@@ -5670,7 +6336,7 @@ document.addEventListener("keydown",e=>{
     const d=DEFS[tool];
     note(d&&!d.tool&&!d.terra
       ? d.az+" "+(brushRot*90)+"° çevrildi"
-      : "Brush turned "+(brushRot*90)+"° — pick something to place.");
+      : "Fırça "+(brushRot*90)+"° çevrildi — qoymaq üçün bir şey seç.");
     return;
   }
   if(k==="n"){ labelsOn=!labelsOn; settings.labels=labelsOn; saveSettings(); note(labelsOn?"Yer adları göstərilir.":"Yer adları gizlədildi.") }
@@ -5681,6 +6347,7 @@ document.addEventListener("keydown",e=>{
   if(k==="2") cycleTool(["com","comm","comh"],"zones");
   if(k==="3") cycleTool(["ind","indm","indh"],"zones");
   if(k==="o") sheetGoals();
+  if(k==="t") sheetChronicle();
   if(k==="+"||k==="=") cam.tz=clamp(cam.tz*1.18,ZMIN,ZMAX);
   if(k==="-") cam.tz=clamp(cam.tz/1.18,ZMIN,ZMAX);
   if(e.key==="Tab"){ e.preventDefault(); toggleDock() }
@@ -5834,7 +6501,7 @@ function setSpeed(s){
   const el=$(id); if(el) el.onclick=()=>setSpeed(i);
 });
 $("bMon").onclick=sheetMonuments; $("bHelp").onclick=sheetHelp;
-$("bAch").onclick=sheetAchv;
+$("bAch").onclick=sheetAchv; $("bChron").onclick=sheetChronicle;
 $("bHist").onclick=sheetHistory; $("bOld").onclick=sheetOld; $("bGoals").onclick=sheetGoals; $("bPol").onclick=sheetPolicies; $("bPet").onclick=sheetPetitions; $("bScn").onclick=sheetScenario; $("bPrep").onclick=sheetPrep; $("bHub").onclick=sheetHub; $("bTour").onclick=()=>startTour();
 $("bBudget").onclick=sheetBudget; $("bStats").onclick=sheetStats;
 document.querySelectorAll(".ov").forEach(b=>b.onclick=()=>{
@@ -5863,6 +6530,13 @@ checkOrientation();
 
 /* ============================= SAVE / BOOT ============================= */
 const SAVE="absheron-rising-v14";
+/* last month's books: saved as they are, so a reload shows the same figures and the daily till goes on from the
+   same place. Before, a reload ran a whole month to work them out again: every refresh of the page aged the city a
+   month and paid it a month's taxes. */
+const LEDGER=["income","expense","interest","principal","taxTake","taxParts","oilTake","refTake","tourTake","taxiTake","tradeTake","tradeCost",
+  "fareTake","tollTake","dealTake","dealCost","fuelCost","polPrice","upBilled","tourists","adv","traffic","bankrupt","dead","burned"];
+/* bring a city to life without moving its calendar: networks, coverage and the day's sums */
+function wake(){ computeNetworks(); buildGrids(); allocUtilities(); computeHappiness(); const c=G.cash; stepDay(0); G.cash=c }
 function save(){
   try{
     localStorage.setItem(SAVE,JSON.stringify({
@@ -5870,10 +6544,11 @@ function save(){
       dR:G.dR,dC:G.dC,dI:G.dI,oilPrice:G.oilPrice,built:G.built,tick:G.tick,nextId:G.nextId,
       dom:G.dom, speed:G.speed, points:G.points, rank:G.rank, disasters:G.disasters,
       mode:G.mode, disasterOff:G.disasterOff, achv:G.achv, goal:G.goal, gdone:G.gdone, wx:G.wx, pol:G.pol,
-      scn:G.scn, scnEnd:G.scnEnd, storm:G.storm, braced:G.braced,
+      scn:G.scn, scnBy:G.scnBy, scnEnd:G.scnEnd, storm:G.storm, braced:G.braced,
       pets:G.pets, petOk:G.petOk, petLate:G.petLate, petPen:G.petPen,
       oh:G.oh, years:G.years, yi:G.yi, ye:G.ye, oilStock:G.oilStock, oilHold:G.oilHold, windF:G.windF, sunF:G.sunF, tut:G.tut,
-      seen:G.seen, bodies:G.bodies, bodyPen:G.bodyPen, blizzard:G.blizzard, inmates:G.inmates, trade:G.trade, signs:G.signs,
+      seen:G.seen, bodies:G.bodies, bodyPen:G.bodyPen, blizzard:G.blizzard, inmates:G.inmates, trade:G.trade, signs:G.signs, story:G.story, fx:G.fx,
+      led:LEDGER.reduce((o,k)=>(o[k]=G[k],o),{}),
       hist:G.hist.slice(-160),
       b:G.blds.filter(Boolean).map(b=>[b.key,b.x,b.y,b.lvl,Math.round(b.dev),
         Math.round(b.pop*10),b.jobs,b.var,b.rot||0,Math.round((b.age||0)*10)/10,b.res==null?100:Math.round(b.res*10)/10,Math.round(b.grave||0),b.prot?1:0,b.upg||0])}));
@@ -5887,9 +6562,11 @@ function load(){
     for(const k of ["cash","month","year","tax","taxC","taxI","joy","fund","loans","dR","dC","dI",
                     "oilPrice","built","tick","nextId","hist","seen","dom","speed",
                     "points","rank","disasters","mode","disasterOff","achv","goal","gdone","wx","pol",
-                    "pets","petOk","petLate","petPen","scn","scnEnd","storm","braced",
-                    "oh","years","yi","ye","oilStock","oilHold","windF","sunF","tut","bodies","bodyPen","blizzard","inmates","trade","signs"])
+                    "pets","petOk","petLate","petPen","scn","scnBy","scnEnd","storm","braced",
+                    "oh","years","yi","ye","oilStock","oilHold","windF","sunF","tut","bodies","bodyPen","blizzard","inmates","trade","signs","story","fx"])
       if(s[k]!=null) G[k]=s[k];
+    if(s.led) for(const k of LEDGER) if(s.led[k]!=null) G[k]=s.led[k];
+    G.ledOk=!!s.led;
     /* saves written while a month was one day stored the month fraction */
     if(s.dom==null&&s.daw!=null) G.dom=s.daw*monthDays(G.year,G.month);
     /* a save from before goals existed: the city is already past the early ones,
@@ -5919,6 +6596,7 @@ function load(){
       if(a[11]){ b.grave=a[11]; b.full=DEFS[b.key].graves&&b.grave>=gravesOf(b)-0.5 }
     }
     for(const b of G.blds) if(b&&linkable(b)) b.rm=roadMask(b.x,b.y,slotOf(DEFS[b.key]));
+    if(!s.story) storyCatchUp();
     return true;
   }catch(e){ return false }
 }
@@ -5934,6 +6612,7 @@ function boot(){
    ====================================================================== */
 document.documentElement.lang="az";
 const SETKEY="ar-settings";
+/* settings.story === false switches the scenes and events off */
 const settings=(()=>{
   const d={q:"auto",labels:true,lht:false,auto:15,units:"metric"};
   try{ return Object.assign(d,JSON.parse(localStorage.getItem(SETKEY)||"{}")) }catch(e){ return d }
@@ -6215,8 +6894,9 @@ function sheetSettings(){
   const restored=load();
   if(restored) buildAquifers();                     /* the grids above were allocated before there was a map */
   else { G=newGame(); allocGrids(); boot() }
-  computeNetworks(); buildGrids(); allocUtilities(); stepDay(1/30); stepMonth();
+  wake(); if(restored&&!G.ledOk) stepMonth();       /* a save from before the books were kept */
   const resume=G.speed>0?G.speed:2;
+  tool="inspect"; curCat="zones"; if(restored) G.note=AY[G.month]+" "+G.year+" — şəhər səni gözləyirdi. "+fmt(G.pop)+" sakin.";
   if(!restored){ tool="inspect"; curCat="zones" }                /* a fresh city: nothing in hand until the lessons say so */
 
   await initRenderer();
@@ -6242,9 +6922,9 @@ function sheetSettings(){
   hideBoot();
   if(QUICK){ window.__intro=false; document.body.classList.remove("intro"); setSpeed(resume); if(tutActive()){ tutEnter(); renderCoach() } return }
   playIntro(restored,()=>{
+    if(!restored) return beginStory();
     setSpeed(resume);
-    if(!restored) startTutorial();
-    else if(tutActive()){ tutEnter(); renderCoach() }
+    if(tutActive()){ tutEnter(); renderCoach() }
   });
 })();
 
@@ -6270,7 +6950,7 @@ let last=performance.now(),ui=0,sv=0,mmAcc=0,dayAcc=0;
 let goalAcc=0;
 function frame(now){
   const dt=Math.min(120,now-last); last=now; T=now;
-  flushMove(); keyPan(dt); tourStep(dt); introStep(dt); easeZoom(dt); stepAgents(dt);
+  flushMove(); keyPan(dt); tourStep(dt); introStep(dt); sceneStep(dt); easeZoom(dt); stepAgents(dt);
   if(G.speed>0){
     /* dt is clamped to 120 ms and the shortest day is 400 ms, so this
        advances by at most 0.3 of a day in a frame — it cannot run away */
@@ -6289,7 +6969,7 @@ function frame(now){
     ui=0; updateTiles(); renderDemand(); updateChrome();
     if(sel) renderInspect();
     renderDock();
-    goalAcc+=110; if(goalAcc>=500){ goalAcc=0; checkGoals() }
+    goalAcc+=110; if(goalAcc>=500){ goalAcc=0; checkGoals(); stepStory() }
     if(tutActive()) tutCheck();
   }
   mmAcc+=dt;
